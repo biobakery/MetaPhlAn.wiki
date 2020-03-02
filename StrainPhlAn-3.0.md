@@ -1,7 +1,5 @@
 # StrainPhlAn: metagenomic strain-level population genomics
 
-[TOC]
-
 ## Description
 
 StrainPhlAn is a computational tool for tracking individual strains across large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for each species, **the output** is a multiple sequence alignment (MSA) file of all species strains reconstructed directly from the samples. From this MSA, StrainPhlAn calls PhyloPhlAn (http://segatalab.cibio.unitn.it/tools/phylophlan/index.html) to build the phylogenetic tree showing the strain evolution of the sample strains. 
@@ -160,7 +158,8 @@ python plot_tree_graphlan.py -t output/RAxML_bestTree.s__Bacteroides_caccae.Stra
 ```
 
 and obtain the following figure (output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre.metadata.png):
-![RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre.metadata.png](https://bitbucket.org/repo/EgaXA7G/images/2601372061-RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre.metadata.png)
+
+![](https://bitbucket.org/repo/EgaXA7G/images/2601372061-RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn2.tre.metadata.png)
 
 Note that this Script must be executed using Python2.
 
