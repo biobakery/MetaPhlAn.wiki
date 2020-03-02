@@ -149,7 +149,7 @@ Note that "sampleID" is a compulsory field.
 
 After adding the metadata, you will obtain the tree files "*.tre.metadata" with metadata and view them by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) as in the previous step.
 
-If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn), you can plot the tree with the command:
+If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), you can plot the tree with the command:
 
 
 ```
