@@ -3,7 +3,7 @@
 ## Description
 
 StrainPhlAn is a computational tool for tracking individual strains across large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for each species, **the output** is a multiple sequence alignment (MSA) file of all species strains reconstructed directly from the samples. From this MSA, StrainPhlAn calls PhyloPhlAn (http://segatalab.cibio.unitn.it/tools/phylophlan/index.html) to build the phylogenetic tree showing the strain evolution of the sample strains. 
-For each sample, StrainPhlAn extracts the strain of a specific species by merging and concatenating all reads mapped against that species markers in the MetaPhlAn2 database.
+For each sample, StrainPhlAn extracts the strain of a specific species by merging and concatenating all reads mapped against that species markers in the MetaPhlAn database.
 
 In detail, let us start from a toy example with 6 HMP gut metagenomic samples (SRS055982-subjectID\_638754422, SRS022137-subjectID\_638754422, SRS019161-subjectID\_763496533, SRS013951-subjectID\_763496533, SRS014613-subjectID\_763840445, SRS064276-subjectID\_763840445) from 3 three subjects (each was sampled at two time points) and one *Bacteroides caccae* genome G000273725. 
 **We would like to**:
@@ -11,16 +11,16 @@ In detail, let us start from a toy example with 6 HMP gut metagenomic samples (S
 * extract the *Bacteroides caccae* strains from these samples and compare them with the reference genome in a phylogenetic tree.
 * know how many snps between those strains and the reference genome.
 
-Running StrainPhlAn 3.0 on these samples, we will obtain the *Bacteroides caccae* phylogentic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
+Running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae* phylogentic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
 
 ![tree_alignment.png](https://bitbucket.org/repo/EgaXA7G/images/108375392-tree_alignment.png)
 
 We can see that the strains from the same subject are grouped together. The tree also highlights that the strains from each subject did not evolv between the two sampling time points. From the tree, we also know that the strains of subject "763496533" is closer to the reference genome than those of the others. 
-In addition, the table below shows the number of snps between the sample strains and the reference genome based on the strain alignment returned by StrainPhlAn 3.0.
+In addition, the table below shows the number of snps between the sample strains and the reference genome based on the strain alignment returned by StrainPhlAn.
 
 ![svn_distance.PNG](https://bitbucket.org/repo/EgaXA7G/images/1682440489-svn_distance.PNG)
 
-In the next sections, we will illustrate step by step how to run StrainPhlAn 3.0 on this toy example to reproduce the above figures.
+In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
 ### Pre-requisites
 StrainPhlAn requires *python 3* and the libraries [biopython](http://biopython.org/wiki/Main_Page) (tested on **version 1.73**), [msgpack](https://pypi.python.org/pypi/msgpack-python) (tested on **version 0.15.2**), [numpy](http://www.numpy.org/) (tested on **version 1.16.2**), [dendropy](https://pythonhosted.org/DendroPy/) (tested on **version 4.4.0**), [pandas](https://pandas.pydata.org/) (tested on **version 0.24.2**) and [pysam](https://pypi.org/project/pysam/) (tested on **version 0.15.2**). Besides, StrainPhlAn also needs the following programs in the executable path:
@@ -53,10 +53,10 @@ Let's reproduce the toy example result in the introduction section. The steps ar
 
 Step 1. Download 6 HMP gut metagenomic samples, the metadata.txt file and one reference genome from the folder "fastqs" and "reference_genomes" in [this link](https://www.dropbox.com/sh/rq3xqm12h2amn6q/AAD81ckPfT_metLDJcl5YJGNa?dl=0) and put these folders under the "strainer_tutorial" folder.
 
-Step 2. Obtain the sam files from these samples by mapping them against MetaPhlAn2 database:
+Step 2. Obtain the sam files from these samples by mapping them against MetaPhlAn database:
 
-This step will run MetaPhlAn2 to map all metagenomic samples against the MetaPhlAn2 marker database and produce the sam files (\*.sam.bz2).
-Each sam file (in SAM format) corresponding to each sample contains the reads mapped against the marker database of MetaPhlAn2.
+This step will run MetaPhlAn to map all metagenomic samples against the MetaPhlAn marker database and produce the sam files (\*.sam.bz2).
+Each sam file (in SAM format) corresponding to each sample contains the reads mapped against the marker database of MetaPhlAn.
 The commands to run are:
 
 ```
@@ -66,7 +66,7 @@ mkdir -p bowtie2
 mkdir -p profiles
 for f in fastq/SRS*
 do
-    echo "Running metaphlan2 on ${f}"
+    echo "Running MetaPhlAn on ${f}"
     bn=$(basename ${f})
     python metaphlan.py ${f} --index mpa_v294_CHOCOPhlAn_201901 --input_type multifastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/profiled_${bn}.txt 
 done
@@ -183,7 +183,7 @@ usage: strainphlan.py [-h] [-d DATABASE] [-m CLADE_MARKERS]
 optional arguments:
   -h, --help            show this help message and exit
   -d DATABASE, --database DATABASE
-                        The input MetaPhlAn  database
+                        The input MetaPhlAn database
   -m CLADE_MARKERS, --clade_markers CLADE_MARKERS
                         The clade markers as FASTA file
   -s SAMPLES [SAMPLES ...], --samples SAMPLES [SAMPLES ...]
