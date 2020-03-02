@@ -12,7 +12,6 @@ MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker 
 * orders of magnitude speedups compared to existing methods.
 * metagenomic strain-level population genomics
 
--------------
 
 ## Pre-requisites
 
