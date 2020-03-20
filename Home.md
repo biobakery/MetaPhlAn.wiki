@@ -17,9 +17,7 @@ MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker 
 
 MetaPhlAn requires *python 3* or newer with [numpy](http://www.numpy.org/), and [Biopython](https://biopython.org/) libraries installed.
 
-**If you provide the SAM output of [BowTie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) as input, there are no additional prerequisite.**
-
-* If you would like to use the BowTie2 integrated in MetaPhlAn, you need to have BowTie2 version 2.0.0 or higher and perl installed (bowtie2 needs to be in the system path with execute _and_ read permission)
+* If you would like to use the BowTie2 integrated in MetaPhlAn, you need to have BowTie2 version 2.3 or higher and perl installed (bowtie2 needs to be in the system path with execute _and_ read permission)
 
 * If you want to produce the output as "biom" file you also need [biom](http://biom-format.org/) installed
 
@@ -52,7 +50,13 @@ You can also install and run MetaPhlAn2 through Docker
 $ docker pull quay.io/biocontainers/metaphlan:3.0
 ```
 
-Alternatively, you can **manually download** from [GitBub](https://github.com/biobakery/MetaPhlAn/archive/3.0.zip) or **clone the repository** using the following command ``$ git clone https://github.com/biobakery/MetaPhlAn.git`` and install MetaPhlAn by running 
+Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/3.0.zip) or **clone the repository** using the following command 
+
+```
+$ git clone https://github.com/biobakery/MetaPhlAn.git
+``` 
+
+and install MetaPhlAn by running 
 
 ```console
 $ pip install .
