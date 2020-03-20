@@ -3,7 +3,7 @@
 ## Description
 MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With the newly added StrainPhlAn module, it is now possible to perform accurate strain-level microbial profiling.
 
-MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker information file `mpa_v296_CHOCOPhlAn_201901_marker_info.txt.bz2` can be found  [here](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AAAv_ShZiz7pNTaT_YONJTF7a/mpa_v296_CHOCOPhlAn_201901_marker_info.txt.bz2?dl=1)) identified from ~100,000 reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic), allowing:
+MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker information file `mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2` can be found  [here](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AAAlyQITZuUCtBUJxpxhIroIa/mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2?dl=1)) identified from ~100,000 reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic), allowing:
 
 * unambiguous taxonomic assignments;
 * accurate estimation of organismal relative abundance;
@@ -29,13 +29,13 @@ MetaPhlAn requires *python 3* or newer with [numpy](http://www.numpy.org/), and 
 The best way to install MetaPhlAn is through conda:
 
 ```
-$ conda install -c bioconda metaphlan2
+$ conda install -c bioconda metaphlan
 ```
 
 It is recommended to create an isolated conda environment and install MetaPhlAn2 into it. 
 
 ```
-$ conda create --name mpa2 -c bioconda metaphlan2
+$ conda create --name mpa -c bioconda metaphlan
 ```
 
 This allow to have the correct version of all the dependencies isolated from the system's python installation.
@@ -43,16 +43,20 @@ This allow to have the correct version of all the dependencies isolated from the
 Before using MetaPhlAn, you should activate the `mpa` environment:
 
 ```
-$ conda activate mpa2
+$ conda activate mpa
 ```
 
 You can also install and run MetaPhlAn2 through Docker
 
 ```
-$ docker pull quay.io/biocontainers/metaphlan2:2.9.21
+$ docker pull quay.io/biocontainers/metaphlan:3.0
 ```
 
-Alternatively, you can **manually download** from [GitBub](https://github.com/biobakery/MetaPhlAn/archive/3.0_alpha.zip) or **clone the repository** using the following command ``$ git clone https://github.com/biobakery/MetaPhlAn.git``.
+Alternatively, you can **manually download** from [GitBub](https://github.com/biobakery/MetaPhlAn/archive/3.0.zip) or **clone the repository** using the following command ``$ git clone https://github.com/biobakery/MetaPhlAn.git`` and install MetaPhlAn by running 
+
+```console
+$ pip install .
+```
 
 If you choose this way, **you'll need to install manually all the dependencies!**
 
@@ -60,13 +64,13 @@ If you choose this way, **you'll need to install manually all the dependencies!*
 MetaPhlAn needs the clade markers and the database to be downloaded locally. To obtain them:
 
 ```
-$ metaphlan.py --install 
+$ metaphlan --install 
 ```
 
 By default, the latest MetaPhlAn2 database is downloaded and built. You can download a specific version with the `--index` parameter
 
 ```
-$ metaphlan.py --install --index mpa_v296_CHOCOPhlAn_201901
+$ metaphlan --install --index mpa_v296_CHOCOPhlAn_201901
 ```
 
 --------------------------
@@ -75,10 +79,10 @@ $ metaphlan.py --install --index mpa_v296_CHOCOPhlAn_201901
 
 This section presents some basic usages of MetaPhlAn, for more advanced usages, please see at [its wiki](https://github.com/biobakery/biobakery/wiki/metaphlan2).
 
-We assume here that ``metaphlan.py`` is in the system path. Here is the basic example to profile a metagenome from raw reads (requires BowTie2 in the system path with execution and read permissions, Perl installed). 
+We assume here that ``metaphlan`` is in the system path. Here is the basic example to profile a metagenome from raw reads (requires BowTie2 in the system path with execution and read permissions, Perl installed). 
 
 ```
-$ metaphlan.py metagenome.fastq --input_type fastq -o profiled_metagenome.txt
+$ metaphlan metagenome.fastq --input_type fastq -o profiled_metagenome.txt
 ```
 
 ### Starting from version 3, MetaPhlAn estimates the fraction of the metagenome composed by microbes that are unknown. The relative abundance profile is scaled according the percentage of reads mapping to a known clade. 
@@ -88,34 +92,34 @@ $ metaphlan.py metagenome.fastq --input_type fastq -o profiled_metagenome.txt
 It is highly recommended to save the intermediate BowTie2 output for re-running MetaPhlAn extremely quickly (`--bowtie2out`), and use multiple CPUs (`--nproc`) if available:
 
 ```
-$ metaphlan.py metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt
+$ metaphlan metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt
 ```
 
 
 If you already mapped your metagenome against the marker DB (using a previous MetaPhlAn run), you can obtain the results in few seconds by using the previously saved `--bowtie2out` file and specifying the input (`--input_type bowtie2out`):
 
 ```
-$ metaphlan.py metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out -o profiled_metagenome.txt
+$ metaphlan metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out -o profiled_metagenome.txt
 ```
 
 `bowtie2out` files generated with MetaPhlAn versions below 3.0 are not compatibile. Starting from MetaPhlAn 3.0, the BowTie2 ouput now includes the size of the profiled metagenome.
 If you want to re-run MetaPhlAn using these file you should provide the metagenome size via `--nreads`
 
 ```
-$ metaphlan.py metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out --nreads 520000 -o profiled_metagenome.txt
+$ metaphlan metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out --nreads 520000 -o profiled_metagenome.txt
 ```
 
 You can also provide an externally BowTie2-mapped SAM if you specify this format with `--input_type`. Two steps here: first map your metagenome with BowTie2 and then feed MetaPhlAn with the obtained sam:
 
 ```
 $ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v295_CHOCOPhlAn_201901 -U metagenome.fastq
-$ metaphlan.py metagenome.sam --input_type sam -o profiled_metagenome.txt
+$ metaphlan metagenome.sam --input_type sam -o profiled_metagenome.txt
 ```
 
 MetaPhlAn can also natively **handle paired-end metagenomes** (but does not use the paired-end information), and, more generally, metagenomes stored in multiple files (but you need to specify the --bowtie2out parameter):
 
 ```
-$ metaphlan.py metagenome_1.fastq,metagenome_2.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt
+$ metaphlan metagenome_1.fastq,metagenome_2.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt
 ```
 
 You can provide the specific database version with `--index`. 
@@ -138,13 +142,13 @@ The script **merge\_metaphlan\_tables.py** allows to combine MetaPhlAn output fr
 To merge multiple output files, run the script as below
 
 ```
-$ python utils/merge_metaphlan_tables.py metaphlan_output1.txt metaphlan_output2.txt metaphlan_output3.txt output/merged_abundance_table.txt
+$ merge_metaphlan_tables.py metaphlan_output1.txt metaphlan_output2.txt metaphlan_output3.txt output/merged_abundance_table.txt
 ```
 
 Wildcards can be used as needed:
 
 ```
-$ python utils/merge_metaphlan_tables.py metaphlan_output*.txt  output/merged_abundance_table.txt
+$ merge_metaphlan_tables.py metaphlan_output*.txt  output/merged_abundance_table.txt
 ```
 
 **Output files can be merged only if the profiling was performed with the same version of the MetaPhlAn database.**
@@ -180,7 +184,7 @@ hclust2.py \
 
 ### GraPhlAn Visualization
 
-The tutorial of using GraPhlAn can be found from [the MetaPhlAn2 wiki](https://github.com/biobakery/biobakery/wiki/metaphlan2).
+The tutorial of using GraPhlAn can be found from [the GraPhlAn wiki](https://github.com/biobakery/biobakery/wiki/GraPhlAn).
 
 
 ## Customizing the database
@@ -210,7 +214,7 @@ bowtie2-build metaphlan_databases/mpa_v296_CHOCOPhlAn_201901_markers.fasta metap
 import pickle
 import bz2
 
-db = pickle.load(bz2.open('metaphlan_databases/mpa_v296_CHOCOPhlAn_201901.pkl', 'r'))
+db = pickle.load(bz2.open('metaphlan_databases/mpa_v30_CHOCOPhlAn_201901.pkl', 'r'))
 
 # Add the taxonomy of the new genomes
 db['taxonomy']['taxonomy of genome1'] = ('NCBI taxonomy id of genome1', length of genome1)
@@ -230,9 +234,9 @@ db['markers'][new_marker_name] = {
 # print db['markers'].items()[0]
 
 # Save the new mpa_pkl file
-with bz2.BZ2File('metaphlan_databases/mpa_v296_CHOCOPhlAn_NEW.pkl', 'w') as ofile:
+with bz2.BZ2File('metaphlan_databases/mpa_v30_CHOCOPhlAn_NEW.pkl', 'w') as ofile:
     pickle.dump(db, ofile, pickle.HIGHEST_PROTOCOL)
 
 ```
 
-* To use the new database, run metaphlan.py with option "--index mpa_v296_CHOCOPhlAn_NEW".
+* To use the new database, run metaphlan.py with option "--index mpa_v30_CHOCOPhlAn_NEW".
