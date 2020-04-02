@@ -23,7 +23,7 @@ In addition, the table below shows the number of snps between the sample strains
 In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
 ### Pre-requisites
-StrainPhlAn requires to be installed with MetaPhlAn via conda. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki0) 
+StrainPhlAn requires to be installed together with MetaPhlAn via conda. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki).
 
 ### Usage
 
