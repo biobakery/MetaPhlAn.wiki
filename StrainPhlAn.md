@@ -23,29 +23,7 @@ In addition, the table below shows the number of snps between the sample strains
 In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
 ### Pre-requisites
-StrainPhlAn requires *python 3* and the libraries [biopython](http://biopython.org/wiki/Main_Page) (tested on **version 1.73**), [msgpack](https://pypi.python.org/pypi/msgpack-python) (tested on **version 0.15.2**), [numpy](http://www.numpy.org/) (tested on **version 1.16.2**), [dendropy](https://pythonhosted.org/DendroPy/) (tested on **version 4.4.0**), [pandas](https://pandas.pydata.org/) (tested on **version 0.24.2**) and [pysam](https://pypi.org/project/pysam/) (tested on **version 0.15.2**). Besides, StrainPhlAn also needs the following programs in the executable path:
-
-* [samtools](http://samtools.sourceforge.net/) (tested on **version 1.9**) which can be downloaded from [here](https://github.com/samtools) for processing the consensus markers. 
-* [blast+](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/) (tested on **version 2.9**) for adding reference genomes to the phylogenetic tree (blastn and makeblastdb commands)
-* [MAFFT](http://mafft.cbrc.jp/alignment/software/) (tested on **version 7.271**) for performing the MSA.
-* [RAxML](https://cme.h-its.org/exelixis/web/software/raxml/) (tested on **version 8.2.4**) for building the phylogenetic trees.
-
-If MetaPhlAn was installed through conda and you have the `mpa` activated, all the pre-requisites are satisfied.
-
-
-The script files in folder "utils" should be changed to executable mode by:
-
-```
-#!python
-chmod +x utils/*.py
-```
-
-and add to the executable path:
-
-```
-#!python
-export PATH=$PATH:$(pwd -P)/utils
-```
+StrainPhlAn requires to be installed with MetaPhlAn via conda. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki0) 
 
 ### Usage
 
@@ -68,7 +46,7 @@ for f in fastq/SRS*
 do
     echo "Running MetaPhlAn on ${f}"
     bn=$(basename ${f})
-    python metaphlan.py ${f} --index mpa_v294_CHOCOPhlAn_201901 --input_type multifastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/profiled_${bn}.txt 
+    metaphlan ${f} --input_type multifastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/profiled_${bn}.txt 
 done
 ```
 
@@ -84,7 +62,7 @@ The commands to run are:
 ```
 #!python
 mkdir -p consensus_markers
-python sample2markers.py -i sams/*.sam.bz2 -o consensus_markers -n 8
+sample2markers.py -i sams/*.sam.bz2 -o consensus_markers -n 8
 ```
 
 The result is the same if you want run several sample2markers.py scripts in parallel with each run for a sample (this maybe useful for some cluster-system settings).
@@ -99,7 +77,7 @@ The commands to run are:
 ```
 #!python
 mkdir -p db_markers
-python extract_markers.py -d ../metaphlan_databases/mpa_v294_CHOCOPhlAn_201901.pkl -c s__Bacteroides_caccae -o db_markers/
+extract_markers.py -c s__Bacteroides_caccae -o db_markers/
 ```
 
 After this step, you should have one file in folder "db\_markers": "s\_\_Bacteroides\_caccae.markers.fna" containing the markers of *Bacteroides caccae*.
@@ -115,7 +93,7 @@ The commands to run are:
 ```
 #!python
 mkdir -p output
-python strainphlan.py -s consensus_markers/*.pkl -m db_markers/s__Bacteroides_caccae.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c s__Bacteroides_caccae --phylophlan_mode accurate --mutation_rates
+strainphlan -s consensus_markers/*.pkl -m db_markers/s__Bacteroides_caccae.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c s__Bacteroides_caccae --phylophlan_mode accurate --mutation_rates
 ```
 
 After this step, you will find the tree "output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre". All the output files can be found in the folder "output" in [this link](https://www.dropbox.com/sh/rq3xqm12h2amn6q/AAD81ckPfT_metLDJcl5YJGNa?dl=0).
@@ -126,7 +104,7 @@ In order to add the metadata, we also provide a script called "add\_metadata\_tr
 
 ```
 #!python
-python add_metadata_tree.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre -f fastqs/metadata.txt -m subjectID --string_to_remove .fastq.bz2
+add_metadata_tree.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre -f fastqs/metadata.txt -m subjectID --string_to_remove .fastq.bz2
 ```
 
 The script "add\_metadata\_tree.py" can accept multiple metadata files (space separated, wild card can also be used) and multiple trees. A metadata file is a tab separated file where the first row is the meta-headers, and the following rows contain the metadata for each sample. Multiple metadata files are used in the case where your samples come from more than one dataset and you do not want to merge the metadata files.
@@ -154,7 +132,7 @@ If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), yo
 
 ```
 #!python
-python plot_tree_graphlan.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre.metadata -m subjectID
+plot_tree_graphlan.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre.metadata -m subjectID
 ```
 
 and obtain the following figure (output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre.metadata.png):
@@ -167,7 +145,7 @@ Note that this Script must be executed using Python2.
 
 
 ```
-usage: strainphlan.py [-h] [-d DATABASE] [-m CLADE_MARKERS]
+usage: strainphlan [-h] [-d DATABASE] [-m CLADE_MARKERS]
                        [-s SAMPLES [SAMPLES ...]]
                        [-r REFERENCES [REFERENCES ...]] [-c CLADE]
                        [-o OUTPUT_DIR] [-n NPROCS]
