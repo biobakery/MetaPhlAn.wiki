@@ -100,7 +100,7 @@ After this step, you will find the tree "output/RAxML_bestTree.s\_\_Bacteroides\
 You can view it by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) or any other viewers.
 
 
-In order to add the metadata, we also provide a script called "add\_metadata\_tree.py" which can be used as follows:
+In order to add the metadata, we provide **outside the conda installation** a script called [add\_metadata\_tree.py](https://github.com/biobakery/MetaPhlAn/blob/3.0/metaphlan/utils/add_metadata_tree.py) which can be used as follows:
 
 ```
 #!python
@@ -127,7 +127,7 @@ Note that "sampleID" is a compulsory field.
 
 After adding the metadata, you will obtain the tree files "*.tre.metadata" with metadata and view them by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) as in the previous step.
 
-If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), you can plot the tree with the command:
+If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), you can plot the tree with the additional [plot_tree_graphlan.py](https://github.com/biobakery/MetaPhlAn/blob/3.0/metaphlan/utils/plot_tree_graphlan.py) script:
 
 
 ```
@@ -139,7 +139,7 @@ and obtain the following figure (output/RAxML_bestTree.s\_\_Bacteroides\_caccae.
 
 ![](https://bitbucket.org/repo/EgaXA7G/images/2601372061-RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn2.tre.metadata.png)
 
-Note that this Script must be executed using Python2.
+**Note that this Script must be executed using Python2.**
 
 ## Full command-line options
 
