@@ -1,6 +1,3 @@
-# MetaPhlAn: Metagenomic Phylogenetic Analysis
-
-## Description
 MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With the newly added StrainPhlAn module, it is now possible to perform accurate strain-level microbial profiling.
 
 MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker information file `mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2` can be found  [here](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AAAlyQITZuUCtBUJxpxhIroIa/mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2?dl=1)) identified from ~100,000 reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic), allowing:
@@ -47,7 +44,7 @@ $ conda activate mpa
 You can also install and run MetaPhlAn2 through Docker
 
 ```
-$ docker pull quay.io/biocontainers/metaphlan:3.0
+$ docker pull quay.io/biocontainers/metaphlan
 ```
 
 Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/3.0.zip) or **clone the repository** using the following command 
