@@ -12,16 +12,17 @@ MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker 
 
 ## Pre-requisites
 
-MetaPhlAn requires *python 3* or newer with [numpy](http://www.numpy.org/), and [Biopython](https://biopython.org/) libraries installed.
+MetaPhlAn requires *python 3* or newer with [numpy](http://www.numpy.org/), and [Biopython](https://biopython.org/) libraries installed. Python libraries are automatically installed by `pip`.
+MetaPhlAn relies on BowTie2 (version 2.3 or higher) to map reads against marker genes. Check that `bowtie2` is present in the system path with execute _and_ read permissions.
 
-* If you would like to use the BowTie2 integrated in MetaPhlAn, you need to have BowTie2 version 2.3 or higher and perl installed (bowtie2 needs to be in the system path with execute _and_ read permission)
+If MetaPhlAn is installed using conda, no pre-requisites are needed.
 
-* If you want to produce the output as "biom" file you also need [biom](http://biom-format.org/) installed
-
-* MetaPhlAn is integrated with advanced heatmap plotting with [hclust2](https://github.com/segatalab/hclust2) and cladogram visualization with [GraPhlAn](https://github.com/segatalab/graphlan). If you use such visualization tool please refer to their prerequisites. 
+MetaPhlAn is integrated with advanced heatmap plotting with [hclust2](https://github.com/segatalab/hclust2) and cladogram visualization with [GraPhlAn](https://github.com/segatalab/graphlan). If you use such visualization tool please refer to their prerequisites. 
 
 ## Installation
-The best way to install MetaPhlAn is through conda:
+The best way to install MetaPhlAn is through conda via the Bioconda channel. If you have not configured you Anaconda installation in order to fetch packages from Bioconda, please follow [these steps](https://bioconda.github.io/user/install.html#set-up-channels) in order to setup the channels.
+
+You can install MetaPhlAn by running
 
 ```
 $ conda install -c bioconda metaphlan
@@ -33,7 +34,7 @@ It is recommended to create an isolated conda environment and install MetaPhlAn2
 $ conda create --name mpa -c bioconda metaphlan
 ```
 
-This allow to have the correct version of all the dependencies isolated from the system's python installation.
+This allows having the correct version of all the dependencies isolated from the system's python installation.
 
 Before using MetaPhlAn, you should activate the `mpa` environment:
 
