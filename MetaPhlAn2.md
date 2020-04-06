@@ -1,19 +1,3 @@
-## Installation
-
-MetaPhlAn2 can be obtained
-
-Through **Bioconda**
-
-``$ conda install metaphlan2=2.7.8``
-
-by **direct download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/master.zip)
-
-or **cloning the repository** using the following command
-
-``$ git clone https://github.com/biobakery/metaphlan``
-
-----------------------
-
 ## Description
 MetaPhlAn2 is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea, Eukaryotes and Viruses) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With the newly added StrainPhlAn module, it is now possible to perform accurate strain-level microbial profiling.
 
@@ -77,6 +61,22 @@ In case you moved the `metaphlan2.py` script, please export the `read_fastx.py` 
 * MetaPhlAn is not tightly integrated with advanced heatmap plotting with [hclust2](https://bitbucket.org/nsegata/hclust2) and cladogram visualization with [GraPhlAn](https://bitbucket.org/nsegata/graphlan/wiki/Home). If you use such visualization tool please refer to their prerequisites. 
 
 --------------------------
+
+## Installation
+
+MetaPhlAn2 can be obtained
+
+Through **Bioconda**
+
+``$ conda install metaphlan2=2.7.8``
+
+by **direct download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/master.zip)
+
+or **cloning the repository** using the following command
+
+``$ git clone https://github.com/biobakery/metaphlan``
+
+----------------------
 
 ## Basic Usage
 
