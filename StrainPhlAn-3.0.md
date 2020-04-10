@@ -73,7 +73,6 @@ This step will extract the markers of *Bacteroides_caccae* in the database and t
 The commands to run are:
 
 ```
-#!python
 mkdir -p db_markers
 extract_markers.py -c s__Bacteroides_caccae -o db_markers/
 ```
@@ -89,7 +88,6 @@ This step will filtered the selected clade markers based on their presence in th
 The commands to run are:
 
 ```
-#!python
 mkdir -p output
 strainphlan -s consensus_markers/*.pkl -m db_markers/s__Bacteroides_caccae.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c s__Bacteroides_caccae --phylophlan_mode accurate --mutation_rates
 ```
@@ -101,7 +99,6 @@ You can view it by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/s
 In order to add the metadata, we provide **outside the conda installation** a script called [add\_metadata\_tree.py](https://github.com/biobakery/MetaPhlAn/blob/3.0/metaphlan/utils/add_metadata_tree.py) which can be used as follows:
 
 ```
-#!python
 add_metadata_tree.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre -f fastqs/metadata.txt -m subjectID --string_to_remove .fastq.bz2
 ```
 
@@ -129,7 +126,6 @@ If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), yo
 
 
 ```
-#!python
 plot_tree_graphlan.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre.metadata -m subjectID
 ```
 
