@@ -18,7 +18,7 @@ Running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae* ph
 We can see that the strains from the same subject are grouped together. The tree also highlights that the strains from each subject did not evolv between the two sampling time points. From the tree, we also know that the strains of subject "763496533" is closer to the reference genome than those of the others. 
 In addition, the table below shows the number of snps between the sample strains and the reference genome based on the strain alignment returned by StrainPhlAn.
 
-![svn_distance.PNG](https://bitbucket.org/repo/EgaXA7G/images/1682440489-svn_distance.PNG)
+![svn_distance.PNG](https://drive.google.com/open?id=1SCfgJVY0vkNhTVQtHjddoNgo1pajpNc2)
 
 In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
