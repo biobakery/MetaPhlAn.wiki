@@ -13,7 +13,7 @@ In detail, let us start from a toy example with 6 HMP gut metagenomic samples (S
 
 Running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae* phylogentic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
 
-![tree_alignment.png](https://bitbucket.org/repo/EgaXA7G/images/108375392-tree_alignment.png)
+![tree_alignment.png](https://user-images.githubusercontent.com/9294156/78996932-ed27f480-7b45-11ea-8cbd-93b0b632bacf.png
 
 We can see that the strains from the same subject are grouped together. The tree also highlights that the strains from each subject did not evolv between the two sampling time points. From the tree, we also know that the strains of subject "763496533" is closer to the reference genome than those of the others. 
 In addition, the table below shows the number of snps between the sample strains and the reference genome based on the strain alignment returned by StrainPhlAn.
@@ -135,7 +135,7 @@ plot_tree_graphlan.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn
 
 and obtain the following figure (output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre.metadata.png):
 
-![](https://bitbucket.org/repo/EgaXA7G/images/2601372061-RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn2.tre.metadata.png)
+![graphlan_tree.png](https://user-images.githubusercontent.com/9294156/78996934-ee592180-7b45-11ea-8fa4-d9edc590e826.png)
 
 **Note that this Script must be executed using Python2.**
 
