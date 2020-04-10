@@ -107,7 +107,6 @@ For more details of using "add\_metadata\_tree.py", please see its help (with op
 An example of a metadata file is the "fastqs/metadata.txt" file with the below content:
 
 ```
-#!python
 sampleID        subjectID
 SRS055982       638754422
 SRS022137       638754422
