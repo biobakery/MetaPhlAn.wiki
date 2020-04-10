@@ -38,7 +38,6 @@ Each sam file (in SAM format) corresponding to each sample contains the reads ma
 The commands to run are:
 
 ```
-#!python
 mkdir -p sams
 mkdir -p bowtie2
 mkdir -p profiles
@@ -46,7 +45,7 @@ for f in fastq/SRS*
 do
     echo "Running MetaPhlAn on ${f}"
     bn=$(basename ${f})
-    metaphlan ${f} --input_type multifastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/profiled_${bn}.txt 
+    metaphlan ${f} --input_type multifastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profiled.tsv
 done
 ```
 
@@ -60,7 +59,6 @@ The commands to run are:
 
 
 ```
-#!python
 mkdir -p consensus_markers
 sample2markers.py -i sams/*.sam.bz2 -o consensus_markers -n 8
 ```
