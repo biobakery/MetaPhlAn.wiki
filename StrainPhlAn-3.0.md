@@ -29,7 +29,7 @@ StrainPhlAn requires to be installed together with MetaPhlAn via conda. You can 
 
 Let's reproduce the toy example result in the introduction section. The steps are as follows:
 
-Step 1. Download 6 HMP gut metagenomic samples, the metadata.txt file and one reference genome from the folder "fastqs" and "reference_genomes" in [this link](https://www.dropbox.com/sh/rq3xqm12h2amn6q/AAD81ckPfT_metLDJcl5YJGNa?dl=0) and put these folders under the "strainer_tutorial" folder.
+Step 1. Download 6 HMP gut metagenomic samples, the metadata.txt file and one reference genome from the folder "fastqs" and "reference_genomes" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0) and put these folders under the "strainer_tutorial" folder.
 
 Step 2. Obtain the sam files from these samples by mapping them against MetaPhlAn database:
 
@@ -50,7 +50,7 @@ done
 ```
 
 After this step, you will have a folder "sams" containing the sam files (\*.sam.bz2) and other MetaPhlAn output files in the "bowtie2" and "profiles" folders. 
-If you want to skip this step, you can download the sam files from the folder "sams" in [this link](https://www.dropbox.com/sh/rq3xqm12h2amn6q/AAD81ckPfT_metLDJcl5YJGNa?dl=0).
+If you want to skip this step, you can download the sam files from the folder "sams" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 Step 3. Produce the consensus-marker files which are the input for StrainPhlAn:
 
@@ -65,7 +65,7 @@ sample2markers.py -i sams/*.sam.bz2 -o consensus_markers -n 8
 
 The result is the same if you want run several sample2markers.py scripts in parallel with each run for a sample (this maybe useful for some cluster-system settings).
 After this step, you will have a folder "consensus_markers" containing all sample-marker files (\*.pkl).
-If you want to skip this step, you can download the consensus marker files from the folder "consensus_markers" in [this link](https://www.dropbox.com/sh/rq3xqm12h2amn6q/AAD81ckPfT_metLDJcl5YJGNa?dl=0).
+If you want to skip this step, you can download the consensus marker files from the folder "consensus_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 Step 4. Extract the markers of *Bacteroides\_caccae* from MetaPhlAn database (to add its reference genome later):
 
@@ -78,7 +78,7 @@ extract_markers.py -c s__Bacteroides_caccae -o db_markers/
 ```
 
 After this step, you should have one file in folder "db\_markers": "s\_\_Bacteroides\_caccae.markers.fna" containing the markers of *Bacteroides caccae*.
-Those markers can be found in the folder "db\_markers" in [this link](https://www.dropbox.com/sh/rq3xqm12h2amn6q/AAD81ckPfT_metLDJcl5YJGNa?dl=0).
+Those markers can be found in the folder "db\_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 
 Step 5. Build the multiple sequence alignment and phylogenetic tree:
@@ -92,7 +92,7 @@ mkdir -p output
 strainphlan -s consensus_markers/*.pkl -m db_markers/s__Bacteroides_caccae.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c s__Bacteroides_caccae --phylophlan_mode accurate --mutation_rates
 ```
 
-After this step, you will find the tree "output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre". All the output files can be found in the folder "output" in [this link](https://www.dropbox.com/sh/rq3xqm12h2amn6q/AAD81ckPfT_metLDJcl5YJGNa?dl=0).
+After this step, you will find the tree "output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre". All the output files can be found in the folder "output" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 You can view it by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) or any other viewers.
 
 
