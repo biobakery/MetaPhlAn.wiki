@@ -2,39 +2,43 @@
 
 ## Description
 
-StrainPhlAn is a computational tool for tracking individual strains across large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for each species, **the output** is a multiple sequence alignment (MSA) file of all species strains reconstructed directly from the samples. From this MSA, StrainPhlAn calls PhyloPhlAn (http://segatalab.cibio.unitn.it/tools/phylophlan/index.html) to build the phylogenetic tree showing the strain evolution of the sample strains. 
-For each sample, StrainPhlAn extracts the strain of a specific species by merging and concatenating all reads mapped against that species markers in the MetaPhlAn database.
+StrainPhlAn is a computational tool for tracking individual strains across a large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for each species, **the output** is a multiple sequence alignment (MSA) file of all species strains reconstructed directly from the samples. 
+From this MSA, StrainPhlAn calls (PhyloPhlAn 3.0)[http://segatalab.cibio.unitn.it/tools/phylophlan3/index.html] to build the phylogenetic tree showing the strain evolution of the sample strains. 
+
+For each sample, StrainPhlAn is able to identify strains of a species by merging and concatenating all reads mapped against species-specific MetaPhlAn markers.
 
 In detail, let us start from a toy example with 6 HMP gut metagenomic samples (SRS055982-subjectID\_638754422, SRS022137-subjectID\_638754422, SRS019161-subjectID\_763496533, SRS013951-subjectID\_763496533, SRS014613-subjectID\_763840445, SRS064276-subjectID\_763840445) from 3 three subjects (each was sampled at two time points) and one *Bacteroides caccae* genome G000273725. 
 **We would like to**:
 
 * extract the *Bacteroides caccae* strains from these samples and compare them with the reference genome in a phylogenetic tree.
-* know how many snps between those strains and the reference genome.
+* know how many SNPs between those strains and the reference genome.
 
-Running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae* phylogentic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
+By running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae* phylogenetic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
 
 ![tree_alignment.png](https://user-images.githubusercontent.com/9294156/78996932-ed27f480-7b45-11ea-8cbd-93b0b632bacf.png)
 
-We can see that the strains from the same subject are grouped together. The tree also highlights that the strains from each subject did not evolv between the two sampling time points. From the tree, we also know that the strains of subject "763496533" is closer to the reference genome than those of the others. 
-In addition, the table below shows the number of snps between the sample strains and the reference genome based on the strain alignment returned by StrainPhlAn.
+We can see that the strains from the same subject are grouped together. 
+The tree also highlights that the strains from each subject did not evolve between the two sampling time points. From the tree, we also know that the strains of subject "763496533" are closer to the reference genome than those of the others.
+ 
+In addition, the table below shows the number of SNPs between the sample strains and the reference genome based on the strain alignment returned by StrainPhlAn.
 
 ![svn_distances](https://user-images.githubusercontent.com/9294156/78996839-ba7dfc00-7b45-11ea-85e1-bdfd12815b7f.PNG)
 
 In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
 ### Installation
-StrainPhlAn requires to be installed together with MetaPhlAn via conda. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki).
+StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0).
 
 ### Usage
 
 Let's reproduce the toy example result in the introduction section. The steps are as follows:
 
-Step 1. Download 6 HMP gut metagenomic samples, the metadata.txt file and one reference genome from the folder "fastqs" and "reference_genomes" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0) and put these folders under the "strainer_tutorial" folder.
+**Step 1.** Download the 6 HMP gut metagenomic samples, the metadata.txt file and one reference genome from the folder "fastqs" and "reference_genomes" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0) and put these folders under the "strainer_tutorial" folder.
 
-Step 2. Obtain the sam files from these samples by mapping them against MetaPhlAn database:
+**Step 2.** Obtain the sam files from these samples by mapping them against MetaPhlAn database:
 
-This step will run MetaPhlAn to map all metagenomic samples against the MetaPhlAn marker database and produce the sam files (\*.sam.bz2).
-Each sam file (in SAM format) corresponding to each sample contains the reads mapped against the marker database of MetaPhlAn.
+This step will run MetaPhlAn: the metagenomic samples will be mapped against the MetaPhlAn marker database and then SAM files (\*.sam.bz2) will produced.
+Each SAM file (in SAM format) contains the reads mapped against the marker database of MetaPhlAn.
 The commands to run are:
 
 ```
@@ -45,14 +49,14 @@ for f in fastq/SRS*
 do
     echo "Running MetaPhlAn on ${f}"
     bn=$(basename ${f})
-    metaphlan ${f} --input_type multifastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profiled.tsv
+    metaphlan ${f} --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profiled.tsv
 done
 ```
 
-After this step, you will have a folder "sams" containing the sam files (\*.sam.bz2) and other MetaPhlAn output files in the "bowtie2" and "profiles" folders. 
-If you want to skip this step, you can download the sam files from the folder "sams" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
+After this step, you will have a folder "sams" containing the SAM files (\*.sam.bz2) and other MetaPhlAn output files in the "bowtie2" and "profiles" folders. 
+If you want to skip this step, you can download the SAM files from the folder "sams" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
-Step 3. Produce the consensus-marker files which are the input for StrainPhlAn:
+**Step 3.** Produce the consensus-marker files which are the input for StrainPhlAn:
 
 For each sample, this step will reconstruct all species strains found in it and store them in a pickle file (\*.pkl). Those strains are referred as *sample-reconstructed strains*. 
 The commands to run are:
@@ -63,8 +67,9 @@ mkdir -p consensus_markers
 sample2markers.py -i sams/*.sam.bz2 -o consensus_markers -n 8
 ```
 
-The result is the same if you want run several sample2markers.py scripts in parallel with each run for a sample (this maybe useful for some cluster-system settings).
-After this step, you will have a folder "consensus_markers" containing all sample-marker files (\*.pkl).
+The result is the same if you want to run several `sample2markers.py` scripts in parallel with each run for a sample (this may be useful for some cluster-system settings).
+After this step, you will have a folder `consensus_markers` containing all sample-marker files (\*.pkl).
+
 If you want to skip this step, you can download the consensus marker files from the folder "consensus_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 Step 4. Extract the markers of *Bacteroides\_caccae* from MetaPhlAn database (to add its reference genome later):
@@ -81,9 +86,9 @@ After this step, you should have one file in folder "db\_markers": "s\_\_Bactero
 Those markers can be found in the folder "db\_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 
-Step 5. Build the multiple sequence alignment and phylogenetic tree:
+Step 5. Build the multiple sequence alignment and the phylogenetic tree:
 
-This step will filtered the selected clade markers based on their presence in the *sample-reconstructed strains* (stored in the marker files produced in step 3) and *reference-genomes* (if specified). Also the *sample-reconstructed strains* and *reference-genomes* will be filtered based on the presence of the selected clade markers. From this filtered markers and samples, StrainPhlAn will call PhyloPhlAn to produce a multiple sequence alignment (MSA) and to build the phylogenetic tree.
+This step will filter the selected clade markers based on their presence in the *sample-reconstructed strains* (stored in the marker files produced in **step 3**) and *reference-genomes* (if specified). Also, the *sample-reconstructed strains* and *reference-genomes* will be filtered based on the presence of the selected clade markers. From this filtered markers and samples, StrainPhlAn will call PhyloPhlAn to produce a multiple sequence alignment (MSA) to then build the phylogenetic tree.
 
 The commands to run are:
 
@@ -102,7 +107,8 @@ In order to add the metadata, we provide **outside the conda installation** a sc
 add_metadata_tree.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre -f fastqs/metadata.txt -m subjectID --string_to_remove .fastq.bz2
 ```
 
-The script "add\_metadata\_tree.py" can accept multiple metadata files (space separated, wild card can also be used) and multiple trees. A metadata file is a tab separated file where the first row is the meta-headers, and the following rows contain the metadata for each sample. Multiple metadata files are used in the case where your samples come from more than one dataset and you do not want to merge the metadata files.
+The script "add\_metadata\_tree.py" can accept multiple metadata files (space-separated, wild card can also be used) and multiple trees. A metadata file is a tab-separated file where the first row is the meta-headers, and the following rows contain the metadata for each sample. Multiple metadata files are used in the case where your samples come from more than one dataset and you do not want to merge the metadata files.
+
 For more details of using "add\_metadata\_tree.py", please see its help (with option "-h").
 An example of a metadata file is the "fastqs/metadata.txt" file with the below content:
 
