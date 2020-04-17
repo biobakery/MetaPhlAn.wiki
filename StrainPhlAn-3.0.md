@@ -72,7 +72,7 @@ After this step, you will have a folder `consensus_markers` containing all sampl
 
 If you want to skip this step, you can download the consensus marker files from the folder "consensus_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
-Step 4. Extract the markers of *Bacteroides\_caccae* from MetaPhlAn database (to add its reference genome later):
+**Step 4.** Extract the markers of *Bacteroides\_caccae* from MetaPhlAn database (to add its reference genome later):
 
 This step will extract the markers of *Bacteroides_caccae* in the database and then StrainPhlAn will identify the sequences in the reference genomes that are closet to them (in the next step by using blast). Those will be concatenated and referred as *reference-genome-reconstructed strains*. 
 The commands to run are:
@@ -86,7 +86,7 @@ After this step, you should have one file in folder "db\_markers": "s\_\_Bactero
 Those markers can be found in the folder "db\_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 
-Step 5. Build the multiple sequence alignment and the phylogenetic tree:
+**Step 5.** Build the multiple sequence alignment and the phylogenetic tree:
 
 This step will filter the selected clade markers based on their presence in the *sample-reconstructed strains* (stored in the marker files produced in **step 3**) and *reference-genomes* (if specified). Also, the *sample-reconstructed strains* and *reference-genomes* will be filtered based on the presence of the selected clade markers. From this filtered markers and samples, StrainPhlAn will call PhyloPhlAn to produce a multiple sequence alignment (MSA) to then build the phylogenetic tree.
 
