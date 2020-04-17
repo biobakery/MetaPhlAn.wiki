@@ -1,10 +1,10 @@
-MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With the newly added StrainPhlAn module, it is now possible to perform accurate strain-level microbial profiling.
+MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With StrainPhlAn 3.0, it is possible to perform accurate strain-level microbial profiling.
 
 MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker information file `mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2` can be found  [here](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AAAlyQITZuUCtBUJxpxhIroIa/mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2?dl=1)) identified from ~100,000 reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic), allowing:
 
 * unambiguous taxonomic assignments;
-* accurate estimation of organismal relative abundance;
-* species-level resolution for bacteria, archaea, eukaryotes and viruses;
+* an accurate estimation of organismal relative abundance;
+* species-level resolution for bacteria, archaea, eukaryotes, and viruses;
 * strain identification and tracking
 * orders of magnitude speedups compared to existing methods.
 * metagenomic strain-level population genomics
@@ -17,10 +17,10 @@ MetaPhlAn relies on BowTie2 (version 2.3 or higher) to map reads against marker 
 
 If MetaPhlAn is installed using conda, no pre-requisites are needed.
 
-MetaPhlAn is integrated with advanced heatmap plotting with [hclust2](https://github.com/segatalab/hclust2) and cladogram visualization with [GraPhlAn](https://github.com/segatalab/graphlan). If you use such visualization tool please refer to their prerequisites. 
+MetaPhlAn is integrated with advanced heatmap plotting with [hclust2](https://github.com/segatalab/hclust2) and cladogram visualization with [GraPhlAn](https://github.com/segatalab/graphlan). If you use such visualization tools please refer to their prerequisites. 
 
 ## Installation
-The best way to install MetaPhlAn is through conda via the Bioconda channel. If you have not configured you Anaconda installation in order to fetch packages from Bioconda, please follow [these steps](https://bioconda.github.io/user/install.html#set-up-channels) in order to setup the channels.
+The best way to install MetaPhlAn is through conda via the Bioconda channel. If you have not configured your Anaconda installation to fetch packages from Bioconda, please follow [these steps](https://bioconda.github.io/user/install.html#set-up-channels) to set up the channels.
 
 You can install MetaPhlAn by running
 
@@ -60,7 +60,7 @@ and install MetaPhlAn by running
 $ pip install .
 ```
 
-If you choose this way, **you'll need to install manually all the dependencies!**
+If you choose this way, **you'll need to install manually some dependencies!**
 
 
 MetaPhlAn needs the clade markers and the database to be downloaded locally. To obtain them:
@@ -81,15 +81,9 @@ $ metaphlan --install --index mpa_v296_CHOCOPhlAn_201901
 
 This section presents some basic usages of MetaPhlAn, for more advanced usages, please see at [its wiki](https://github.com/biobakery/biobakery/wiki/metaphlan2).
 
-We assume here that ``metaphlan`` is in the system path. Here is the basic example to profile a metagenome from raw reads (requires BowTie2 in the system path with execution and read permissions, Perl installed). 
-
 ```
 $ metaphlan metagenome.fastq --input_type fastq -o profiled_metagenome.txt
 ```
-
-### Starting from version 3, MetaPhlAn estimates the fraction of the metagenome composed by microbes that are unknown. The relative abundance profile is scaled according the percentage of reads mapping to a known clade. 
-
-### To obtain the old behavior in version 3 you can set the flag "--no-unknown-estimation"
 
 It is highly recommended to save the intermediate BowTie2 output for re-running MetaPhlAn extremely quickly (`--bowtie2out`), and use multiple CPUs (`--nproc`) if available:
 
@@ -97,24 +91,20 @@ It is highly recommended to save the intermediate BowTie2 output for re-running 
 $ metaphlan metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt
 ```
 
-
 If you already mapped your metagenome against the marker DB (using a previous MetaPhlAn run), you can obtain the results in few seconds by using the previously saved `--bowtie2out` file and specifying the input (`--input_type bowtie2out`):
 
 ```
 $ metaphlan metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out -o profiled_metagenome.txt
 ```
 
-`bowtie2out` files generated with MetaPhlAn versions below 3.0 are not compatibile. Starting from MetaPhlAn 3.0, the BowTie2 ouput now includes the size of the profiled metagenome.
-If you want to re-run MetaPhlAn using these file you should provide the metagenome size via `--nreads`
+`bowtie2out` files generated with MetaPhlAn versions below 3.0 **are not compatible**. Starting from MetaPhlAn 3.0, the BowTie2 output now includes the size of the profiled metagenome.
+
+
+You can also provide an externally BowTie2-mapped SAM if you specify this format with `--input_type`. 
+Two steps here: first map your metagenome with BowTie2 and then feed MetaPhlAn with the obtained SAM:
 
 ```
-$ metaphlan metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out --nreads 520000 -o profiled_metagenome.txt
-```
-
-You can also provide an externally BowTie2-mapped SAM if you specify this format with `--input_type`. Two steps here: first map your metagenome with BowTie2 and then feed MetaPhlAn with the obtained sam:
-
-```
-$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v295_CHOCOPhlAn_201901 -U metagenome.fastq
+$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v296_CHOCOPhlAn_201901 -U metagenome.fastq
 $ metaphlan metagenome.sam --input_type sam -o profiled_metagenome.txt
 ```
 
@@ -124,18 +114,34 @@ MetaPhlAn can also natively **handle paired-end metagenomes** (but does not use 
 $ metaphlan metagenome_1.fastq,metagenome_2.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt
 ```
 
+Starting from version 3, MetaPhlAn can estimate the fraction of the metagenome composed by unknown microbes. The relative abundance profile is scaled according to the percentage of reads mapping to a known clade.
+
+```
+$ metaphlan metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq --unknown_estimation -o profiled_metagenome.txt
+```
+
+If you want to estimate the unknown fraction of a metagenome and your input file is a SAM file, remember to specify the metagenome size using `--nreads`. You can get easily get the metagenome size from a SAM file if you have run bowtie2 without the `--no-unal` parameter by running
+
+```
+$ wc -l metagenome.sam
+```
+
+Otherwise, `read_fastx.py` is your choice: this will print on the standard error the metagenome size.
+
+```
+$ read_fastx.py metagenome.fastq > /dev/null
+```
+
 You can provide the specific database version with `--index`. 
 
-By default MetaPhlAn is run with `--index latest`: the latest version of the database is used; if it is not available, MetaPhlAn will try to download from BitBucket.
+By default MetaPhlAn is run with `--index latest`: the latest version of the database is used; if it is not available, MetaPhlAn will try to download it.
 
 
-For advanced options and other analysis types (such as strain tracking) please refer to the full command-line options.
-
-## Full command-line options
+For advanced options and other analysis types (such as strain tracking) please refer to the full command-line options `metaphlan --help`.
 
 ## Utility Scripts
 
-MetaPhlAn's repository features a few utility scripts to aid in manipulation of sample output and its visualization. These scripts can be found under the ``utils`` folder in the MetaPhlAn directory.
+MetaPhlAn's repository features a few utility scripts to aid in the manipulation of sample output and its visualization. These scripts can be found under the ``utils`` folder in the MetaPhlAn directory.
 
 ### Merging Tables
 
@@ -241,4 +247,4 @@ with bz2.BZ2File('metaphlan_databases/mpa_v30_CHOCOPhlAn_NEW.pkl', 'w') as ofile
 
 ```
 
-* To use the new database, run metaphlan.py with option "--index mpa_v30_CHOCOPhlAn_NEW".
+* To use the new database, remember to run metaphlan.py with the "--index mpa_v30_CHOCOPhlAn_NEW" parameter.
