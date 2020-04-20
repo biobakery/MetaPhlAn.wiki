@@ -45,7 +45,7 @@ $ conda activate mpa
 You can also install and run MetaPhlAn2 through Docker
 
 ```
-$ docker pull quay.io/biocontainers/metaphlan
+$ docker pull quay.io/biocontainers/metaphlan:3.0--pyh5ca1d4c_2
 ```
 
 Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/3.0.zip) or **clone the repository** using the following command 
