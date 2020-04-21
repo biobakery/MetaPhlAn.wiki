@@ -52,6 +52,7 @@ Alternatively, you can **manually download** from [GitHub](https://github.com/bi
 
 ```
 $ git clone https://github.com/biobakery/MetaPhlAn.git
+$ git checkout 3.0
 ``` 
 
 and install MetaPhlAn by running 
