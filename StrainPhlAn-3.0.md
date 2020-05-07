@@ -29,6 +29,13 @@ In the next sections, we will illustrate step by step how to run StrainPhlAn on 
 ### Installation
 StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0).
 
+If you have installed MetaPhlAn using `pip`, you'll need to install some dependencies first
+```
+## Please run the commands in this order in order!
+$ pip install numpy cython pysam pandas h5py
+$ pip install biom-format cmseq phylophlan
+```
+
 ### Usage
 
 Let's reproduce the toy example result in the introduction section. The steps are as follows:
