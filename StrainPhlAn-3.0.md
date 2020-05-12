@@ -89,7 +89,7 @@ mkdir -p db_markers
 extract_markers.py -c s__Bacteroides_caccae -o db_markers/
 ```
 
-After this step, you should have one file in folder "db\_markers": "s\_\_Bacteroides\_caccae.markers.fna" containing the markers of *Bacteroides caccae*.
+After this step, you should have one file in folder "db\_markers": "s\_\_Bacteroides\_caccae.fna" containing the markers of *Bacteroides caccae*.
 Those markers can be found in the folder "db\_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 
