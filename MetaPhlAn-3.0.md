@@ -157,13 +157,13 @@ The script **merge\_metaphlan\_tables.py** allows to combine MetaPhlAn output fr
 To merge multiple output files, run the script as below
 
 ```
-$ merge_metaphlan_tables.py metaphlan_output1.txt metaphlan_output2.txt metaphlan_output3.txt output/merged_abundance_table.txt
+$ merge_metaphlan_tables.py metaphlan_output1.txt metaphlan_output2.txt > metaphlan_output3.txt output/merged_abundance_table.txt
 ```
 
 Wildcards can be used as needed:
 
 ```
-$ merge_metaphlan_tables.py metaphlan_output*.txt  output/merged_abundance_table.txt
+$ merge_metaphlan_tables.py metaphlan_output*.txt > output/merged_abundance_table.txt
 ```
 
 **Output files can be merged only if the profiling was performed with the same version of the MetaPhlAn database.**
