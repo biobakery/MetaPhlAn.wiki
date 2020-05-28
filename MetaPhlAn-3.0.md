@@ -81,6 +81,7 @@ By default, the latest MetaPhlAn2 database is downloaded and built. You can down
 ```
 $ metaphlan --install --index mpa_v296_CHOCOPhlAn_201901
 ```
+If you have issues in downloading the database, you can get it from [here](https://drive.google.com/drive/folders/1_HaY16mT7mZ_Z8JtesH8zCfG9ikWcLXG?usp=sharing). Download the .tar, .md5, and the mpa_latest files and place them in the metaphlan_databases folder.
 
 --------------------------
 
