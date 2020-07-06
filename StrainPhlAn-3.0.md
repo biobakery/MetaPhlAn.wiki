@@ -36,6 +36,12 @@ $ pip install numpy cython pysam pandas h5py
 $ pip install biom-format cmseq phylophlan
 ```
 
+StrainPhlAn is available also via Docker, we provide an image with all the needed dependencies already configured:
+
+```
+$ docker pull biobakery/metaphlan
+```
+
 ### Usage
 
 Let's reproduce the toy example result in the introduction section. The steps are as follows:
