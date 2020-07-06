@@ -31,7 +31,7 @@ $ conda install -c bioconda metaphlan
 It is recommended to create an isolated conda environment and install MetaPhlAn2 into it. 
 
 ```
-$ conda create --name mpa -c bioconda metaphlan
+$ conda create --name mpa -c bioconda python=3.7 metaphlan
 ```
 
 This allows having the correct version of all the dependencies isolated from the system's python installation.
@@ -45,7 +45,7 @@ $ conda activate mpa
 You can also install and run MetaPhlAn2 through Docker
 
 ```
-$ docker pull quay.io/biocontainers/metaphlan:3.0--pyh5ca1d4c_4
+$ docker pull biobakery/metaphlan
 ```
 
 MetaPhlAn is also available in PyPi
@@ -76,10 +76,18 @@ MetaPhlAn needs the clade markers and the database to be downloaded locally. To 
 $ metaphlan --install 
 ```
 
+If you have installed MetaPhlAn using Anaconda, it is advised to install the database in a folder outside the Conda environment. To do this, run
+
+```
+$ metaphlan --install --bowtie2db <database folder>
+```
+
+If you install the database in a different location, remember to run MetaPhlAn using `--bowtie2db <database folder>`!
+
 By default, the latest MetaPhlAn2 database is downloaded and built. You can download a specific version with the `--index` parameter
 
 ```
-$ metaphlan --install --index mpa_v296_CHOCOPhlAn_201901
+$ metaphlan --install --index mpa_v30_CHOCOPhlAn_201901 --bowtie2db <database folder>
 ```
 If you have issues in downloading the database, you can get it from [here](https://drive.google.com/drive/folders/1_HaY16mT7mZ_Z8JtesH8zCfG9ikWcLXG?usp=sharing). Download the .tar, .md5, and the mpa_latest files and place them in the metaphlan_databases folder.
 
@@ -112,7 +120,7 @@ You can also provide an externally BowTie2-mapped SAM if you specify this format
 Two steps here: first map your metagenome with BowTie2 and then feed MetaPhlAn with the obtained SAM:
 
 ```
-$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v296_CHOCOPhlAn_201901 -U metagenome.fastq
+$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v30_CHOCOPhlAn_201901 -U metagenome.fastq
 $ metaphlan metagenome.sam --input_type sam -o profiled_metagenome.txt
 ```
 
@@ -209,19 +217,19 @@ In order to add a marker to the database, the user needs the following steps:
 * Reconstruct the marker sequences (in fasta format) from the MetaPhlAn2 BowTie2 database by:
 
 ```
-bowtie2-inspect metaphlan_databases/mpa_v296_CHOCOPhlAn_201901 > metaphlan_databases/mpa_v296_CHOCOPhlAn_201901_markers.fasta
+bowtie2-inspect metaphlan_databases/mpa_v30_CHOCOPhlAn_201901 > metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta
 ```
 
 * Add the marker sequence stored in a file new_marker.fasta to the marker set:
 
 ```
-cat new_marker.fasta >> metaphlan_databases/mpa_v296_CHOCOPhlAn_201901_markers.fasta
+cat new_marker.fasta >> metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta
 ```
 
 * Rebuild the bowtie2 database:
 
 ```
-bowtie2-build metaphlan_databases/mpa_v296_CHOCOPhlAn_201901_markers.fasta metaphlan_databases/mpa_v26_CHOCOPhlAn_NEW
+bowtie2-build metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta metaphlan_databases/mpa_v30_CHOCOPhlAn_NEW
 ```
 
 * Assume that the new marker was extracted from genome1, genome2. Update the taxonomy file from the Python console as follows:
@@ -233,8 +241,8 @@ import bz2
 db = pickle.load(bz2.open('metaphlan_databases/mpa_v30_CHOCOPhlAn_201901.pkl', 'r'))
 
 # Add the taxonomy of the new genomes
-db['taxonomy']['taxonomy of genome1'] = ('NCBI taxonomy id of genome1', length of genome1)
-db['taxonomy']['taxonomy of genome2'] = ('NCBI taxonomy id of genome1', length of genome2)
+db['taxonomy']['7-levels taxonomy with clade names of genome1'] = ('7-levels NCBI taxonomy id of genome1', length of genome1)
+db['taxonomy']['7-levels taxonomy with clade names of genome2'] = ('7-levels NCBI taxonomy id of genome1', length of genome2)
 
 # Add the information of the new marker as the other markers
 db['markers'][new_marker_name] = {
@@ -246,8 +254,8 @@ db['markers'][new_marker_name] = {
                                    'taxon': the taxon of the marker
                                 }
                                    
-# To see an example, try to print the first marker information:
-# print db['markers'].items()[0]
+To see an example, try to print the first marker information:
+ print list(db['markers'].items())[0]
 
 # Save the new mpa_pkl file
 with bz2.BZ2File('metaphlan_databases/mpa_v30_CHOCOPhlAn_NEW.pkl', 'w') as ofile:
