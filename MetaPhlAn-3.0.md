@@ -89,7 +89,13 @@ By default, the latest MetaPhlAn2 database is downloaded and built. You can down
 ```
 $ metaphlan --install --index mpa_v30_CHOCOPhlAn_201901 --bowtie2db <database folder>
 ```
-If you have issues in downloading the database, you can get it from [here](https://drive.google.com/drive/folders/1_HaY16mT7mZ_Z8JtesH8zCfG9ikWcLXG?usp=sharing). Download the .tar, .md5, and the mpa_latest files and place them in the metaphlan_databases folder.
+
+**If you have issues in downloading the database, you can get it from:**
+ - [Dropbox](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AADHWzATSQcI0CNFD0sk7MAga)
+ - [Google Drive](https://drive.google.com/drive/folders/1_HaY16mT7mZ_Z8JtesH8zCfG9ikWcLXG?usp=sharing)
+ - [Zenodo](https://zenodo.org/record/3957592)
+
+Just download the .tar, .md5, and the mpa_latest files and place them in the metaphlan_databases folder.
 
 --------------------------
 
