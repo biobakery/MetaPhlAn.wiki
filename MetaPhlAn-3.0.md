@@ -185,6 +185,23 @@ $ merge_metaphlan_tables.py metaphlan_output*.txt > output/merged_abundance_tabl
 
 **There is no limit to how many files you can merge.**
 
+### UniFrac distance calculation
+
+The script **calculate_unifrac.R** allows to compute weighted or unweighted UniFrac starting from the merged MetaPhlAn outputs using the **merge_metaphlan_tables.py** script. We also provide a Newick tree relating all the species included in MetaPhlAn 3.0 (`metaphlan/utils/mpa_v30_CHOCOPhlAn_201901_species_tree.nwk`).
+
+In order to use **calculate_unifrac.R**, you need to have installed R and the `vegan`, `rbiom`, and `ape` packages. The first execution of the script will install the dependencies, if not already satisfied.
+
+To generate the UniFrac distance matrix, you need to run the script as below:
+
+```
+Rscript plot_unifrac.R merged_mpa3_profiles.tsv mpa_v30_CHOCOPhlAn_201901_species_tree.nwk unifrac_merged_mpa3_profiles.tsv
+```
+
+For the full list of options, please run 
+
+```
+Rscript plot_unifrac.R
+```
 
 
 ### Heatmap Visualization
