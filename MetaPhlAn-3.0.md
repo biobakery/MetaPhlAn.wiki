@@ -194,13 +194,13 @@ In order to use **calculate_unifrac.R**, you need to have installed R and the `v
 To generate the UniFrac distance matrix, you need to run the script as below:
 
 ```
-Rscript plot_unifrac.R merged_mpa3_profiles.tsv mpa_v30_CHOCOPhlAn_201901_species_tree.nwk unifrac_merged_mpa3_profiles.tsv
+Rscript calculate_unifrac.R merged_mpa3_profiles.tsv mpa_v30_CHOCOPhlAn_201901_species_tree.nwk unifrac_merged_mpa3_profiles.tsv
 ```
 
 For the full list of options, please run 
 
 ```
-Rscript plot_unifrac.R
+Rscript calculate_unifrac.R
 ```
 
 
