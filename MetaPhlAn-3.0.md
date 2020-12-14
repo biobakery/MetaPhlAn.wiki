@@ -28,7 +28,7 @@ You can install MetaPhlAn by running
 $ conda install -c bioconda metaphlan
 ```
 
-It is recommended to create an isolated conda environment and install MetaPhlAn2 into it. 
+It is recommended to create an isolated conda environment and install MetaPhlAn into it. 
 
 ```
 $ conda create --name mpa -c bioconda python=3.7 metaphlan
@@ -42,7 +42,7 @@ Before using MetaPhlAn, you should activate the `mpa` environment:
 $ conda activate mpa
 ```
 
-You can also install and run MetaPhlAn2 through Docker
+You can also install and run MetaPhlAn through Docker
 
 ```
 $ docker pull biobakery/metaphlan
@@ -84,11 +84,15 @@ $ metaphlan --install --bowtie2db <database folder>
 
 If you install the database in a different location, remember to run MetaPhlAn using `--bowtie2db <database folder>`!
 
-By default, the latest MetaPhlAn2 database is downloaded and built. You can download a specific version with the `--index` parameter
+By default, the latest MetaPhlAn database is downloaded and built. You can download a specific version with the `--index` parameter
 
 ```
 $ metaphlan --install --index mpa_v30_CHOCOPhlAn_201901 --bowtie2db <database folder>
 ```
+
+When `--index` is specified, MetaPhlAn skips the check for the latest database version and run the analysis using the database version provided by `--index` located in `--bowtie2db`. 
+
+**This option is recommended when MetaPhlAn is run on HPC clusters or containerized**
 
 **If you have issues in downloading the database, you can get it from:**
  - [Dropbox](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AADHWzATSQcI0CNFD0sk7MAga)
@@ -101,7 +105,7 @@ Just download the .tar, .md5, and the mpa_latest files and place them in the met
 
 ## Basic Usage
 
-This section presents some basic usages of MetaPhlAn, for more advanced usages, please see at [its wiki](https://github.com/biobakery/biobakery/wiki/metaphlan2).
+This section presents some basic usages of MetaPhlAn, for more advanced usages, please see at [its wiki](https://github.com/biobakery/biobakery/wiki/metaphlan3).
 
 ```
 $ metaphlan metagenome.fastq --input_type fastq -o profiled_metagenome.txt
@@ -158,6 +162,7 @@ You can provide the specific database version with `--index`.
 
 By default MetaPhlAn is run with `--index latest`: the latest version of the database is used; if it is not available, MetaPhlAn will try to download it.
 
+When `--index` is specified, MetaPhlAn skips the check for the latest database version and run the analysis using the database version provided by `--index` located in `--bowtie2db`. 
 
 For advanced options and other analysis types (such as strain tracking) please refer to the full command-line options `metaphlan --help`.
 
@@ -237,7 +242,7 @@ The tutorial of using GraPhlAn can be found from [the GraPhlAn wiki](https://git
 ## Customizing the database
 In order to add a marker to the database, the user needs the following steps:
 
-* Reconstruct the marker sequences (in fasta format) from the MetaPhlAn2 BowTie2 database by:
+* Reconstruct the marker sequences (in fasta format) from the MetaPhlAn BowTie2 database by:
 
 ```
 bowtie2-inspect metaphlan_databases/mpa_v30_CHOCOPhlAn_201901 > metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta
