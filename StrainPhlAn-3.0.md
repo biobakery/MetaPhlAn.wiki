@@ -117,7 +117,7 @@ You can view it by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/s
 In order to add the metadata, we provide **outside the conda installation** a script called [add\_metadata\_tree.py](https://github.com/biobakery/MetaPhlAn/blob/3.0/metaphlan/utils/add_metadata_tree.py) which can be used as follows:
 
 ```
-add_metadata_tree.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre -f fastqs/metadata.txt -m subjectID --string_to_remove .fastq.bz2
+add_metadata_tree.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre -f fastq/metadata.txt -m subjectID --string_to_remove .fastq.bz2
 ```
 
 The script "add\_metadata\_tree.py" can accept multiple metadata files (space-separated, wild card can also be used) and multiple trees. A metadata file is a tab-separated file where the first row is the meta-headers, and the following rows contain the metadata for each sample. Multiple metadata files are used in the case where your samples come from more than one dataset and you do not want to merge the metadata files.
