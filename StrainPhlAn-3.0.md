@@ -31,7 +31,7 @@ StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn inst
 
 If you have installed MetaPhlAn using `pip`, you'll need to install some dependencies first
 ```
-## Please run the commands in this order in order!
+## Please run the commands in this order!
 $ pip install numpy cython pysam pandas h5py
 $ pip install biom-format cmseq phylophlan
 ```
