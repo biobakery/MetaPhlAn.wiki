@@ -132,10 +132,10 @@ MetaPhlAn can also natively **handle paired-end metagenomes** (but does not use 
 $ metaphlan metagenome_1.fastq,metagenome_2.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq -o profiled_metagenome.txt
 ```
 
-Starting from version 3, MetaPhlAn can estimate the fraction of the metagenome composed by unknown microbes. The relative abundance profile is scaled according to the percentage of reads mapping to a known clade.
+Starting from version 3, MetaPhlAn can estimate the unclassified fraction of the metagenome. The relative abundance profile is scaled according to the percentage of reads mapping to a clade in the database.
 
 ```
-$ metaphlan metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq --unknown_estimation -o profiled_metagenome.txt
+$ metaphlan metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq --unclassified_estimation -o profiled_metagenome.txt
 ```
 
 If you want to estimate the unknown fraction of a metagenome and your input file is a SAM file, remember to specify the metagenome size using `--nreads`. You can get easily get the metagenome size from a SAM file if you have run bowtie2 without the `--no-unal` parameter by running
