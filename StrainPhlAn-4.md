@@ -3,17 +3,17 @@
 ## Description
 
 StrainPhlAn is a computational tool for tracking individual strains across a large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for each species, **the output** is a multiple sequence alignment (MSA) file of all species strains reconstructed directly from the samples. 
-From this MSA, StrainPhlAn calls (PhyloPhlAn 3.0)[http://segatalab.cibio.unitn.it/tools/phylophlan3/index.html] to build the phylogenetic tree showing the strain evolution of the sample strains. 
+From this MSA, StrainPhlAn calls (PhyloPhlAn)[http://segatalab.cibio.unitn.it/tools/phylophlan3/index.html] to build the phylogenetic tree showing the strain evolution of the sample strains. 
 
 For each sample, StrainPhlAn is able to identify strains of a species by merging and concatenating all reads mapped against species-specific MetaPhlAn markers.
 
 In detail, let us start from a toy example with 6 HMP gut metagenomic samples (SRS055982-subjectID\_638754422, SRS022137-subjectID\_638754422, SRS019161-subjectID\_763496533, SRS013951-subjectID\_763496533, SRS014613-subjectID\_763840445, SRS064276-subjectID\_763840445) from 3 three subjects (each was sampled at two time points) and one *Bacteroides caccae* genome G000273725. 
 **We would like to**:
 
-* extract the *Bacteroides caccae* strains from these samples and compare them with the reference genome in a phylogenetic tree.
+* extract the *Bacteroides caccae (SGB1877)* strains from these samples and compare them with the reference genome in a phylogenetic tree.
 * know how many SNPs between those strains and the reference genome.
 
-By running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae* phylogenetic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
+By running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae (SGB1877)* phylogenetic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
 
 ![tree_alignment.png](https://user-images.githubusercontent.com/9294156/78996932-ed27f480-7b45-11ea-8cbd-93b0b632bacf.png)
 
@@ -27,20 +27,8 @@ In addition, the table below shows the number of SNPs between the sample strains
 In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
 ### Installation
-StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0).
+StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4).
 
-If you have installed MetaPhlAn using `pip`, you'll need to install some dependencies first
-```
-## Please run the commands in this order!
-$ pip install numpy cython pysam pandas h5py
-$ pip install biom-format cmseq phylophlan
-```
-
-StrainPhlAn is available also via Docker, we provide an image with all the needed dependencies already configured:
-
-```
-$ docker pull biobakery/strainphlan
-```
 
 ### Usage
 
@@ -85,17 +73,17 @@ After this step, you will have a folder `consensus_markers` containing all sampl
 
 If you want to skip this step, you can download the consensus marker files from the folder "consensus_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
-**Step 4.** Extract the markers of *Bacteroides\_caccae* from MetaPhlAn database (to add its reference genome later):
+**Step 4.** Extract the markers of *Bacteroides\_caccae (SGB1877)* from MetaPhlAn database (to add its reference genome later):
 
-This step will extract the markers of *Bacteroides_caccae* in the database and then StrainPhlAn will identify the sequences in the reference genomes that are closet to them (in the next step by using blast). Those will be concatenated and referred as *reference-genome-reconstructed strains*. 
+This step will extract the markers of *Bacteroides_caccae (SGB1877)* in the database and then StrainPhlAn will identify the sequences in the reference genomes that are closet to them (in the next step by using blast). Those will be concatenated and referred as *reference-genome-reconstructed strains*. 
 The commands to run are:
 
 ```
 mkdir -p db_markers
-extract_markers.py -c s__Bacteroides_caccae -o db_markers/
+extract_markers.py -c t__SGB1877 -o db_markers/
 ```
 
-After this step, you should have one file in folder "db\_markers": "s\_\_Bacteroides\_caccae.fna" containing the markers of *Bacteroides caccae*.
+After this step, you should have one file in folder "db\_markers": "t\_\_SGB1877.fna" containing the markers of *Bacteroides caccae (SGB1877)*.
 Those markers can be found in the folder "db\_markers" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 
 
@@ -107,17 +95,17 @@ The commands to run are:
 
 ```
 mkdir -p output
-strainphlan -s consensus_markers/*.pkl -m db_markers/s__Bacteroides_caccae.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c s__Bacteroides_caccae --mutation_rates
+strainphlan -s consensus_markers/*.pkl -m db_markers/t__SGB1877.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c t__SGB1877 --mutation_rates
 ```
 
-After this step, you will find the tree "output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre". All the output files can be found in the folder "output" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
+After this step, you will find the tree "output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4.tre". All the output files can be found in the folder "output" in [this link](https://www.dropbox.com/sh/vj5l2zgah7bmqxt/AAAPxZFL0o3v1DsvAx-v-ILUa?dl=0).
 You can view it by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) or any other viewers.
 
 
-In order to add the metadata, we provide **outside the conda installation** a script called [add\_metadata\_tree.py](https://github.com/biobakery/MetaPhlAn/blob/3.0/metaphlan/utils/add_metadata_tree.py) which can be used as follows:
+In order to add the metadata, we provide **outside the conda installation** a script called [add\_metadata\_tree.py](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/add_metadata_tree.py) which can be used as follows:
 
 ```
-add_metadata_tree.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre -f fastq/metadata.txt -m subjectID --string_to_remove .fastq.bz2
+add_metadata_tree.py -t output/RAxML_bestTree.t__SGB1877.StrainPhlAn4.tre -f fastq/metadata.txt -m subjectID --string_to_remove .fastq.bz2
 ```
 
 The script "add\_metadata\_tree.py" can accept multiple metadata files (space-separated, wild card can also be used) and multiple trees. A metadata file is a tab-separated file where the first row is the meta-headers, and the following rows contain the metadata for each sample. Multiple metadata files are used in the case where your samples come from more than one dataset and you do not want to merge the metadata files.
@@ -140,18 +128,17 @@ Note that "sampleID" is a compulsory field.
 
 After adding the metadata, you will obtain the tree files "*.tre.metadata" with metadata and view them by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) as in the previous step.
 
-If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), you can plot the tree with the additional [plot_tree_graphlan.py](https://github.com/biobakery/MetaPhlAn/blob/3.0/metaphlan/utils/plot_tree_graphlan.py) script:
+If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), you can plot the tree with the additional [plot_tree_graphlan.py](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/plot_tree_graphlan.py) script:
 
 
 ```
-plot_tree_graphlan.py -t output/RAxML_bestTree.s__Bacteroides_caccae.StrainPhlAn3.tre.metadata -m subjectID
+plot_tree_graphlan.py -t output/RAxML_bestTree.t__SGB1877.StrainPhlAn4.tre.metadata -m subjectID
 ```
 
-and obtain the following figure (output/RAxML_bestTree.s\_\_Bacteroides\_caccae.StrainPhlAn3.tre.metadata.png):
+and obtain the following figure (output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4.tre.metadata.png):
 
 ![graphlan_tree.png](https://user-images.githubusercontent.com/9294156/78996934-ee592180-7b45-11ea-8fa4-d9edc590e826.png)
 
-**Note that this Script must be executed using Python2.**
 
 ## Full command-line options
 
@@ -220,6 +207,6 @@ In the output folder, you can find the following files:
 
 1. clade_name.info: this file shows the general information like the total length of the concatenated markers (full sequence length), number of used markers, etc.
 2. clade_name.polymorphic: this file shows the statistics on the polymorphic site, where "sample" is the sample name, "percentage\_of\_polymorphic_sites" is the percentage of sites that are suspected to be polymorphic, "avg\_freq" is the average frequency of the dominant alleles on all polymorphic sites, "avg\_coverage" is the average coverage at all polymorphic sites.
-3. clade_name.StrainPhlAn3_concatenated.aln: the alignment file of all metagenomic strains.
+3. clade_name.StrainPhlAn4_concatenated.aln: the alignment file of all metagenomic strains.
 5. clade_name.mutation: this file contains a mutation rates summary table for the concatenated MSA. This file will be generated if *--mutation_rates* param is specified.
 4. clade_name_mutation_rates: this folder contains the mutation rates table for each of the aligned markers. This folder will be generated if *--mutation_rates* param is specified.
