@@ -163,10 +163,8 @@ optional arguments:
   -h, --help            show this help message and exit                                                                                                                                                            
   -d DATABASE, --database DATABASE                                                                                                                                                                                 
                         The input MetaPhlAn 4.beta.1 database (default:                                                                                                                                            
-                        /shares/CIBIO-Storage/CM/cmstore/tools/anaconda3/envs/                                                                                                                                     
-                        metaphlan4_test/lib/python3.7/site-packages/metaphlan/                                                                                                                                     
-                        metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103.pk                                                                                                                                     
-                        l)
+                        ./metaphlan/metaphlan_databases/mpa_vJan21_
+                        CHOCOPhlAnSGB_202103.pkl)
   -m CLADE_MARKERS, --clade_markers CLADE_MARKERS
                         The clade markers as FASTA file (default: None)
   -s SAMPLES [SAMPLES ...], --samples SAMPLES [SAMPLES ...]
