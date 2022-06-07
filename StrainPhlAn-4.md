@@ -144,62 +144,79 @@ and obtain the following figure (output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4
 
 
 ```
-usage: strainphlan [-h] [-d DATABASE] [-m CLADE_MARKERS]
-                       [-s SAMPLES [SAMPLES ...]]
-                       [-r REFERENCES [REFERENCES ...]] [-c CLADE]
-                       [-o OUTPUT_DIR] [-n NPROCS]
-                       [--secondary_samples SECONDARY_SAMPLES [SECONDARY_SAMPLES ...]]
-                       [--secondary_references SECONDARY_REFERENCES [SECONDARY_REFERENCES ...]]
-                       [--trim_sequences TRIM_SEQUENCES]
-                       [--marker_in_n_samples MARKER_IN_N_SAMPLES]
-                       [--sample_with_n_markers SAMPLE_WITH_N_MARKERS]
-                       [--secondary_sample_with_n_markers SECONDARY_SAMPLE_WITH_N_MARKERS]
-                       [--phylophlan_configuration PHYLOPHLAN_CONFIGURATION]
-                       [--mutation_rates]
+usage: strainphlan [-h] [-d DATABASE] [-m CLADE_MARKERS]                                                                                                                                                           
+                   [-s SAMPLES [SAMPLES ...]] [-r REFERENCES [REFERENCES ...]]                                                                                                                                     
+                   [-c CLADE] [-o OUTPUT_DIR] [-n NPROCS]                                                                                                                                                          
+                   [--secondary_samples SECONDARY_SAMPLES [SECONDARY_SAMPLES ...]]                                                                                                                                 
+                   [--secondary_references SECONDARY_REFERENCES [SECONDARY_REFERENCES ...]]                                                                                                                        
+                   [--trim_sequences TRIM_SEQUENCES]                                                                                                                                                               
+                   [--marker_in_n_samples MARKER_IN_N_SAMPLES]                                                                                                                                                     
+                   [--sample_with_n_markers SAMPLE_WITH_N_MARKERS]                                                                                                                                                 
+                   [--secondary_sample_with_n_markers SECONDARY_SAMPLE_WITH_N_MARKERS]                                                                                                                             
+                   [--sample_with_n_markers_after_filt SAMPLE_WITH_N_MARKERS_AFTER_FILT]                                                                                                                           
+                   [--phylophlan_mode {accurate,fast}]                                                                                                                                                             
+                   [--phylophlan_configuration PHYLOPHLAN_CONFIGURATION]                                                                                                                                           
+                   [--tmp TMP] [--mutation_rates] [--print_clades_only]                                                                                                                                            
+                   [--debug]
 
 optional arguments:
-  -h, --help            show this help message and exit
-  -d DATABASE, --database DATABASE
-                        The input MetaPhlAn database
+  -h, --help            show this help message and exit                                                                                                                                                            
+  -d DATABASE, --database DATABASE                                                                                                                                                                                 
+                        The input MetaPhlAn 4.beta.1 database (default:                                                                                                                                            
+                        /shares/CIBIO-Storage/CM/cmstore/tools/anaconda3/envs/                                                                                                                                     
+                        metaphlan4_test/lib/python3.7/site-packages/metaphlan/                                                                                                                                     
+                        metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103.pk                                                                                                                                     
+                        l)
   -m CLADE_MARKERS, --clade_markers CLADE_MARKERS
-                        The clade markers as FASTA file
+                        The clade markers as FASTA file (default: None)
   -s SAMPLES [SAMPLES ...], --samples SAMPLES [SAMPLES ...]
-                        The reconstructed markers for each sample
+                        The reconstructed markers for each sample (default:
+                        [])
   -r REFERENCES [REFERENCES ...], --references REFERENCES [REFERENCES ...]
-                        The reference genomes
+                        The reference genomes (default: [])
   -c CLADE, --clade CLADE
-                        The clade to investigate
+                        The clade to investigate (default: None)
   -o OUTPUT_DIR, --output_dir OUTPUT_DIR
-                        The output directory
+                        The output directory (default: None)
   -n NPROCS, --nprocs NPROCS
-                        The number of threads to use
+                        The number of threads to use (default: 1)
   --secondary_samples SECONDARY_SAMPLES [SECONDARY_SAMPLES ...]
                         The reconstructed markers for each secondary sample
+                        (default: [])
   --secondary_references SECONDARY_REFERENCES [SECONDARY_REFERENCES ...]
-                        The secondary reference genomes
+                        The secondary reference genomes (default: [])
   --trim_sequences TRIM_SEQUENCES
-                        The number of bases to remove from both ends when trimming 
-                        markers. Default 50
+                        The number of bases to remove from both ends when
+                        trimming markers (default: 50)
   --marker_in_n_samples MARKER_IN_N_SAMPLES
                         Theshold defining the minimum percentage of samples to
-                        keep a marker. Default 80 (%)
+                        keep a marker (default: 80)
   --sample_with_n_markers SAMPLE_WITH_N_MARKERS
-                        Threshold defining the minimun number of markers to
-                        keep a sample. Default 20
+                        Threshold defining the minimun percentage of markers
+                        to keep a sample (default: 80)
   --secondary_sample_with_n_markers SECONDARY_SAMPLE_WITH_N_MARKERS
-                        Threshold defining the minimun number of markers to
-                        keep a secondary sample. Default 20
+                        Threshold defining the minimun percentage of markers
+                        to keep a secondary sample (default: 80)
+  --sample_with_n_markers_after_filt SAMPLE_WITH_N_MARKERS_AFTER_FILT
+                        Threshold defining the minimun percentage of markers
+                        to keep a sample after filtering the markers [only for
+                        dev] (default: 50)
+  --phylophlan_mode {accurate,fast}
+                        The presets for fast or accurate phylogenetic analysis
+                        (default: fast)
   --phylophlan_configuration PHYLOPHLAN_CONFIGURATION
-                        The PhyloPhlAn configuration file
-  --phylophlan_mode PHYLOPHLAN_MODE
-                        The precision of the phylogenetic analysis {fast,
-                        normal [default], accurate}
-  --mutation_rates      If specified will produced a mutation rates table for
-                        each of the aligned markers and a summary table for
-                        the concatenated MSA. This operation can take long
-                        time to finish  
-  --print_clades_only   If specified only print the potential clades and stop
-                        without building any tree
+                        The PhyloPhlAn configuration file (default: None)
+  --tmp TMP             If specified, the directory where to store the
+                        temporal files. (default: None)
+  --mutation_rates      If specified, StrainPhlAn will produce a mutation
+                        rates table for each of the aligned markers and a
+                        summary table for the concatenated MSA. This operation
+                        can take long time to finish (default: False)
+  --print_clades_only   If specified, StrainPhlAn will only print the
+                        potential clades and stop the execution (default:
+                        False)
+  --debug               If specified, StrainPhlAn will not remove the temporal
+                        folders (default: False)
 ```
 
 ### Some other useful output files
