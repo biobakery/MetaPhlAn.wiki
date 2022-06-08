@@ -27,7 +27,23 @@ $ pip install .
 ```
 
 If you choose this way, **you'll need to install manually some dependencies!**
-
+* python >=3     
+* bowtie2 >=2.0.0
+* dendropy
+* numpy
+* cmseq     
+* phylophlan 
+* biom-format    
+* matplotlib-base
+* biopython
+* pandas
+* scipy   
+* requests     
+* blast >=2.6.0    
+* muscle >=3.8.1551
+* pysam         
+* raxml >=8.2.10
+* samtools >=1.9
 
 MetaPhlAn needs the clade markers and the database to be downloaded locally. To obtain them:
 
