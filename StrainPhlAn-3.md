@@ -3,7 +3,7 @@
 ## Description
 
 StrainPhlAn is a computational tool for tracking individual strains across a large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for each species, **the output** is a multiple sequence alignment (MSA) file of all species strains reconstructed directly from the samples. 
-From this MSA, StrainPhlAn calls (PhyloPhlAn 3.0)[http://segatalab.cibio.unitn.it/tools/phylophlan3/index.html] to build the phylogenetic tree showing the strain evolution of the sample strains. 
+From this MSA, StrainPhlAn calls (PhyloPhlAn 3)[http://segatalab.cibio.unitn.it/tools/phylophlan3/index.html] to build the phylogenetic tree showing the strain evolution of the sample strains. 
 
 For each sample, StrainPhlAn is able to identify strains of a species by merging and concatenating all reads mapped against species-specific MetaPhlAn markers.
 
@@ -27,7 +27,7 @@ In addition, the table below shows the number of SNPs between the sample strains
 In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
 ### Installation
-StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0).
+StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn installation [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.1).
 
 If you have installed MetaPhlAn using `pip`, you'll need to install some dependencies first
 ```
