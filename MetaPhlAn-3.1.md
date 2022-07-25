@@ -1,6 +1,6 @@
-MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With StrainPhlAn 3.0, it is possible to perform accurate strain-level microbial profiling.
+MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With StrainPhlAn 3.1, it is possible to perform accurate strain-level microbial profiling.
 
-MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker information file `mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2` can be found  [here](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AAAlyQITZuUCtBUJxpxhIroIa/mpa_v30_CHOCOPhlAn_201901_marker_info.txt.bz2?dl=1)) identified from ~100,000 reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic), allowing:
+MetaPhlAn relies on ~1.1M unique clade-specific marker genes (the latest marker information file `mpa_v31_CHOCOPhlAn_201901_marker_info.txt.bz2` can be found  [here](http://cmprod1.cibio.unitn.it/biobakery3/metaphlan_databases/mpa_v31_CHOCOPhlAn_201901_marker_info.txt.bz2)) identified from ~100,000 reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic), allowing:
 
 * unambiguous taxonomic assignments;
 * an accurate estimation of organismal relative abundance;
@@ -54,11 +54,10 @@ MetaPhlAn is also available in PyPi
 $ pip install metaphlan
 ```
 
-Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/3.0.zip) or **clone the repository** using the following command 
+Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/3.1.0.zip) or **clone the repository** using the following command 
 
 ```
 $ git clone https://github.com/biobakery/MetaPhlAn.git
-$ git checkout 3.0
 ``` 
 
 and install MetaPhlAn by running 
@@ -87,7 +86,7 @@ If you install the database in a different location, remember to run MetaPhlAn u
 By default, the latest MetaPhlAn database is downloaded and built. You can download a specific version with the `--index` parameter
 
 ```
-$ metaphlan --install --index mpa_v30_CHOCOPhlAn_201901 --bowtie2db <database folder>
+$ metaphlan --install --index mpa_v31_CHOCOPhlAn_201901 --bowtie2db <database folder>
 ```
 
 When `--index` is specified, MetaPhlAn skips the check for the latest database version and run the analysis using the database version provided by `--index` located in `--bowtie2db`. 
@@ -95,9 +94,7 @@ When `--index` is specified, MetaPhlAn skips the check for the latest database v
 **This option is recommended when MetaPhlAn is run on HPC clusters or containerized**
 
 **If you have issues in downloading the database, you can get it from:**
- - [Dropbox](https://www.dropbox.com/sh/7qze7m7g9fe2xjg/AADHWzATSQcI0CNFD0sk7MAga)
- - [Google Drive](https://drive.google.com/drive/folders/1_HaY16mT7mZ_Z8JtesH8zCfG9ikWcLXG?usp=sharing)
- - [Zenodo](https://zenodo.org/record/3957592)
+ - [Segatalab FTP](http://cmprod1.cibio.unitn.it/biobakery3/metaphlan_databases/)
 
 Just download the .tar, .md5, and the mpa_latest files and place them in the metaphlan_databases folder.
 
@@ -123,14 +120,14 @@ If you already mapped your metagenome against the marker DB (using a previous Me
 $ metaphlan metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out -o profiled_metagenome.txt
 ```
 
-`bowtie2out` files generated with MetaPhlAn versions below 3.0 **are not compatible**. Starting from MetaPhlAn 3.0, the BowTie2 output now includes the size of the profiled metagenome.
+`bowtie2out` files generated with MetaPhlAn versions below 3.0 **are not compatible**. Starting from MetaPhlAn 3.1, the BowTie2 output now includes the size of the profiled metagenome.
 
 
 You can also provide an externally BowTie2-mapped SAM if you specify this format with `--input_type`. 
 Two steps here: first map your metagenome with BowTie2 and then feed MetaPhlAn with the obtained SAM:
 
 ```
-$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v30_CHOCOPhlAn_201901 -U metagenome.fastq
+$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_v31_CHOCOPhlAn_201901 -U metagenome.fastq
 $ metaphlan metagenome.sam --input_type sam -o profiled_metagenome.txt
 ```
 
@@ -192,7 +189,7 @@ $ merge_metaphlan_tables.py metaphlan_output*.txt > output/merged_abundance_tabl
 
 ### UniFrac distance calculation
 
-The script **calculate_unifrac.R** allows to compute weighted or unweighted UniFrac starting from the merged MetaPhlAn outputs using the **merge_metaphlan_tables.py** script. We also provide a Newick tree relating all the species included in MetaPhlAn 3.0 (`metaphlan/utils/mpa_v30_CHOCOPhlAn_201901_species_tree.nwk`).
+The script **calculate_unifrac.R** allows to compute weighted or unweighted UniFrac starting from the merged MetaPhlAn outputs using the **merge_metaphlan_tables.py** script. We also provide a Newick tree relating all the species included in MetaPhlAn 3.1 (`metaphlan/utils/mpa_v30_CHOCOPhlAn_201901_species_tree.nwk`).
 
 In order to use **calculate_unifrac.R**, you need to have installed R and the `vegan`, `rbiom`, and `ape` packages. The first execution of the script will install the dependencies, if not already satisfied.
 
@@ -245,19 +242,19 @@ In order to add a marker to the database, the user needs the following steps:
 * Reconstruct the marker sequences (in fasta format) from the MetaPhlAn BowTie2 database by:
 
 ```
-bowtie2-inspect metaphlan_databases/mpa_v30_CHOCOPhlAn_201901 > metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta
+bowtie2-inspect metaphlan_databases/mpa_v31_CHOCOPhlAn_201901 > metaphlan_databases/mpa_v31_CHOCOPhlAn_201901_markers.fasta
 ```
 
 * Add the marker sequence stored in a file new_marker.fasta to the marker set:
 
 ```
-cat new_marker.fasta >> metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta
+cat new_marker.fasta >> metaphlan_databases/mpa_v31_CHOCOPhlAn_201901_markers.fasta
 ```
 
 * Rebuild the bowtie2 database:
 
 ```
-bowtie2-build metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta metaphlan_databases/mpa_v30_CHOCOPhlAn_NEW
+bowtie2-build metaphlan_databases/mpa_v31_CHOCOPhlAn_201901_markers.fasta metaphlan_databases/mpa_v31_CHOCOPhlAn_NEW
 ```
 
 * Assume that the new marker was extracted from genome1, genome2. Update the taxonomy file from the Python console as follows:
@@ -266,7 +263,7 @@ bowtie2-build metaphlan_databases/mpa_v30_CHOCOPhlAn_201901_markers.fasta metaph
 import pickle
 import bz2
 
-db = pickle.load(bz2.open('metaphlan_databases/mpa_v30_CHOCOPhlAn_201901.pkl', 'r'))
+db = pickle.load(bz2.open('metaphlan_databases/mpa_v31_CHOCOPhlAn_201901.pkl', 'r'))
 
 # Add the taxonomy of the new genomes
 db['taxonomy']['7-levels taxonomy with clade names of genome1'] = ('7-levels NCBI taxonomy id of genome1', length of genome1)
@@ -286,9 +283,9 @@ To see an example, try to print the first marker information:
  print list(db['markers'].items())[0]
 
 # Save the new mpa_pkl file
-with bz2.BZ2File('metaphlan_databases/mpa_v30_CHOCOPhlAn_NEW.pkl', 'w') as ofile:
+with bz2.BZ2File('metaphlan_databases/mpa_v31_CHOCOPhlAn_NEW.pkl', 'w') as ofile:
     pickle.dump(db, ofile, pickle.HIGHEST_PROTOCOL)
 
 ```
 
-* To use the new database, remember to run metaphlan.py with the "--index mpa_v30_CHOCOPhlAn_NEW" parameter.
+* To use the new database, remember to run metaphlan.py with the "--index mpa_v31_CHOCOPhlAn_NEW" parameter.
