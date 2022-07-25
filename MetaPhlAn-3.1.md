@@ -120,7 +120,7 @@ If you already mapped your metagenome against the marker DB (using a previous Me
 $ metaphlan metagenome.bowtie2.bz2 --nproc 5 --input_type bowtie2out -o profiled_metagenome.txt
 ```
 
-`bowtie2out` files generated with MetaPhlAn versions below 3.0 **are not compatible**. Starting from MetaPhlAn 3.1, the BowTie2 output now includes the size of the profiled metagenome.
+`bowtie2out` files generated with MetaPhlAn versions below 3 **are not compatible**. Starting from MetaPhlAn 3, the BowTie2 output now includes the size of the profiled metagenome.
 
 
 You can also provide an externally BowTie2-mapped SAM if you specify this format with `--input_type`. 
