@@ -1,6 +1,6 @@
 MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With the StrainPhlAn module, it is now possible to perform accurate strain-level microbial profiling.
 
-## MetaPhlAn 3.0
+## MetaPhlAn 3.1
 You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.1) the wiki for the latest version (version 3.1) of MetaPhlAn.
 
 ## MetaPhlAn 3.0
