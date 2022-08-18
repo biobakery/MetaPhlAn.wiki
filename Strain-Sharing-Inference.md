@@ -234,8 +234,7 @@ ggplot(data = nGD_training) +
           legend.position = "bottom") +
     scale_color_manual(name = "statistics", values = c(youden = "blue", quantile = "red"))
 ```
-
-![nGD distribution SGB14311](./images/SGB14311.svg "nGD distribution SGB14311")
+![nGD distribution SGB14311](https://user-images.githubusercontent.com/9294156/185420331-e9e814ea-a5dc-499f-bcd0-b3343530194a.svg)
 
 In this first example, the Youden's index is lower than the 5th quantile of unrelated individual so we keep the first one as threshold (0.00237295).
 
@@ -263,8 +262,7 @@ quantile_3pc <- nGD_training %>% filter(related == "unrelated") %>% pull(X3) %>%
 ```
 
 We get the following:
-
-![nGD distribution SGB17256](./images/SGB17256.svg "nGD distribution SGB17256")
+![nGD distribution SGB17256](https://user-images.githubusercontent.com/9294156/185420264-ae2ee13e-b662-41a7-95b6-602e0b6467a5.svg)
 
 
 
@@ -285,8 +283,7 @@ table(nGD_training$same_individual)
 ```
 
 We have enough samples to compute the Youden's index:
-
-![nGD distribution SGB9283](./images/SGB9283.svg "nGD distribution SGB9283")
+![nGD distribution SGB9283](https://user-images.githubusercontent.com/9294156/185420049-bfcd130d-03b9-44a6-b4bb-a5637884f420.svg)
 
 As the resulting value is above the 5th percentile of the phylogenetic distance distribution of the samples from unrelated individuals, we use the 5th percentile, thus taking 0.05 as a threshold.
 
