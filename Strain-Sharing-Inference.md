@@ -262,6 +262,7 @@ quantile_3pc <- nGD_training %>% filter(related == "unrelated") %>% pull(X3) %>%
 ```
 
 We get the following:
+
 ![nGD distribution SGB17256](https://user-images.githubusercontent.com/9294156/185420264-ae2ee13e-b662-41a7-95b6-602e0b6467a5.svg)
 
 
