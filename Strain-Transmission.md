@@ -49,7 +49,7 @@ done
 
 ## 2. Strain-level profiling with StrainPhlAn
 
-The second step consists in running StrainPhlAn on the results of the previous step. You can also find more details on StrainPhlAn and a general tutorial in the [StrainPhlAn Wiki](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3.0). StrainPhlAn is included with MetaPhlAn, so it should have been installed when following the instructions to install MetaPhlAn.
+The second step consists in running StrainPhlAn on the results of the previous step. You can also find more details on StrainPhlAn and a general tutorial in the [StrainPhlAn Wiki](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4). StrainPhlAn is included with MetaPhlAn, so it should have been installed when following the instructions to install MetaPhlAn.
 
 ### 2.1 Extracting the samples markers
 
