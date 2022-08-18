@@ -30,7 +30,7 @@ tar -xvzf dummy_input_fastq_clean.tar.gz
 
 *Warning:* some of the steps in this tutorial are time-consuming. Considering the number of samples to profile, we advise using HPC or GNU `parallel` if possible. We also provide intermediate results in the next sections in case you want to skip some of the steps.
 
-You can install MetaPhlAn using conda as specified here: https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0. To know more on MetaPhlan, have a look at the [MetaPhlAn Wiki](https://github.com/biobakery/MetaPhlAn/wiki), which also includes a dedicated MetaPhlAn tutorial. Note that in order to be able to profile species without cultured representatives (uSGBs) as we did in the study, [MetaPhlAn version 4+](https://github.com/SegataLab/MetaPhlAn4) is needed.
+You can install MetaPhlAn using conda as specified here: https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0. To know more on MetaPhlan, have a look at the [MetaPhlAn Wiki](https://github.com/biobakery/MetaPhlAn/wiki), which also includes a dedicated MetaPhlAn tutorial. Note that in order to be able to profile species without cultured representatives (uSGBs) as we did in the study, [MetaPhlAn version 4+](https://github.com/biobakery/MetaPhlAn/tree/4beta) is needed.
 
 Let's now run MetaPhlAn on all the read files:
 ```bash
