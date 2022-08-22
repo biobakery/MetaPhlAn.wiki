@@ -158,6 +158,17 @@ $ merge_metaphlan_tables.py metaphlan_output*.txt > output/merged_abundance_tabl
 
 **There is no limit to how many files you can merge.**
 
+### Converting SGB profiles to the GTDB taxonomy 
+
+The script **sgb_to_gtdb_profile.py** allows to convert a SGB-based MetaPhlAn 4 output into a GTDB-taxonomy-based profile.
+
+To do so, run the script as below
+
+```
+$ sgb_to_gtdb_profile.py -i metaphlan_output.txt -o metaphlan_output_gtdb.txt
+```
+
+
 ### UniFrac distance calculation
 
 The script **calculate_unifrac.R** allows to compute weighted or unweighted UniFrac starting from the merged MetaPhlAn outputs using the **merge_metaphlan_tables.py** script. We also provide a Newick tree relating all the SGBs included in MetaPhlAn 4 (`metaphlan/utils/mpa_v4beta_Jan21_SGB_tree.nwk`).
