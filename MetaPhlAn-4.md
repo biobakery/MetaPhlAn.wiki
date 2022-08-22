@@ -20,7 +20,7 @@ If MetaPhlAn is installed using conda, no pre-requisites are needed.
 MetaPhlAn is integrated with advanced heatmap plotting with [hclust2](https://github.com/segatalab/hclust2) and cladogram visualization with [GraPhlAn](https://github.com/segatalab/graphlan). If you use such visualization tools please refer to their prerequisites. 
 
 ## Installation
-You can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/refs/tags/4.beta.1.zip) and install MetaPhlAn by running 
+You can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/refs/tags/4.beta.3.zip) and install MetaPhlAn by running 
 
 ```console
 $ pip install .
