@@ -191,7 +191,7 @@ $ sgb_to_gtdb_profile.py -i metaphlan_output.txt -o metaphlan_output_gtdb.txt
 ```
 
 
-### Alpha and beta diversity
+### Alpha and beta diversity calculation
 The script **calculate_diversity.R** allows to compute alpha and/or beta diversity, with different metrics of choice, starting from a merged MetaPhlAn table.
 Available alpha-diversity metrics are **richness**, **shannon**, **simpson**, and **gini**. Available beta-diversity distance functions are **bray-curtis**, **jaccard**, **weighted-unifrac**, **unweighted-unifrac**, **centered log-ratio**, and **aitchison**.
 For example, to generate a beta diversity distance matrix with bray-curtis, you need to run the script as below:
