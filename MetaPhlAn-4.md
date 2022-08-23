@@ -203,7 +203,7 @@ To compute UniFrac distances, the SGB tree in the Newick format (available [here
 For the full list of options, please run:
 
 ```
-Rscript ccalculate_diversity.R
+Rscript calculate_diversity.R
 ```
 
 
