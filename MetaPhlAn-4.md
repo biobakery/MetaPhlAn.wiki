@@ -79,7 +79,7 @@ If you install the database in a different location, remember to run MetaPhlAn u
 By default, the latest MetaPhlAn database is downloaded and built. You can download a specific version with the `--index` parameter
 
 ```
-$ metaphlan --install --index mpa_v31_CHOCOPhlAn_201901 --bowtie2db <database folder>
+$ metaphlan --install --index mpa_vJan21_CHOCOPhlAnSGB_202103 --bowtie2db <database folder>
 ```
 
 When `--index` is specified, MetaPhlAn skips the check for the latest database version and run the analysis using the database version provided by `--index` located in `--bowtie2db`. 
