@@ -19,31 +19,48 @@ If MetaPhlAn is installed using conda, no pre-requisites are needed.
 
 MetaPhlAn is integrated with advanced heatmap plotting with [hclust2](https://github.com/segatalab/hclust2) and cladogram visualization with [GraPhlAn](https://github.com/segatalab/graphlan). If you use such visualization tools please refer to their prerequisites. 
 
-## Installation
-You can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/refs/tags/4.beta.3.zip) and install MetaPhlAn by running 
+The best way to install MetaPhlAn is through conda via the Bioconda channel. If you have not configured your Anaconda installation to fetch packages from Bioconda, please follow [these steps](https://bioconda.github.io/user/install.html#set-up-channels) to set up the channels.
+
+You can install MetaPhlAn by running
+
+```
+$ conda install -c bioconda metaphlan
+```
+
+It is recommended to create an isolated conda environment and install MetaPhlAn into it. 
+
+```
+$ conda create --name mpa -c bioconda python=3.7 metaphlan
+```
+
+This allows having the correct version of all the dependencies isolated from the system's python installation.
+
+Before using MetaPhlAn, you should activate the `mpa` environment:
+
+```
+$ conda activate mpa
+```
+
+MetaPhlAn is also available in PyPi
+
+```
+$ pip install metaphlan
+```
+
+Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/4.0.0.zip) or **clone the repository** using the following command 
+
+```
+$ git clone https://github.com/biobakery/MetaPhlAn.git
+``` 
+
+and install MetaPhlAn by running 
 
 ```console
 $ pip install .
 ```
 
 If you choose this way, **you'll need to install manually some dependencies!**
-* python >=3     
-* bowtie2 >=2.0.0
-* dendropy
-* numpy
-* cmseq     
-* phylophlan 
-* biom-format    
-* matplotlib-base
-* biopython
-* pandas
-* scipy   
-* requests     
-* blast >=2.6.0    
-* muscle >=3.8.1551
-* pysam         
-* raxml >=8.2.10
-* samtools >=1.9
+
 
 MetaPhlAn needs the clade markers and the database to be downloaded locally. To obtain them:
 
@@ -62,15 +79,20 @@ If you install the database in a different location, remember to run MetaPhlAn u
 By default, the latest MetaPhlAn database is downloaded and built. You can download a specific version with the `--index` parameter
 
 ```
-$ metaphlan --install --index mpa_vJan21_CHOCOPhlAnSGB_202103 --bowtie2db <database folder>
+$ metaphlan --install --index mpa_v31_CHOCOPhlAn_201901 --bowtie2db <database folder>
 ```
 
 When `--index` is specified, MetaPhlAn skips the check for the latest database version and run the analysis using the database version provided by `--index` located in `--bowtie2db`. 
 
 **This option is recommended when MetaPhlAn is run on HPC clusters or containerized**
 
+**If you have issues in downloading the database, you can get it from:**
+ - [Segatalab FTP](http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/)
+
+Just download the .tar, .md5, and the mpa_latest files and place them in the metaphlan_databases folder.
 
 --------------------------
+
 
 ## Basic Usage
 
