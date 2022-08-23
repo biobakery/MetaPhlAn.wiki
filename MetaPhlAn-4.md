@@ -191,22 +191,19 @@ $ sgb_to_gtdb_profile.py -i metaphlan_output.txt -o metaphlan_output_gtdb.txt
 ```
 
 
-### UniFrac distance calculation
+### Alpha and beta diversity
+The script **calculate_diversity.R** allows to compute alpha and/or beta diversity, with different metrics of choice, starting from a merged MetaPhlAn table.
+Available alpha-diversity metrics are **richness**, **shannon**, **simpson**, and **gini**. Available beta-diversity distance functions are **bray-curtis**, **jaccard**, **weighted-unifrac**, **unweighted-unifrac**, **centered log-ratio**, and **aitchison**.
+For example, to generate a beta diversity distance matrix with bray-curtis, you need to run the script as below:
+```
+Rscript calculate_diversity.R -f merged_mpa4_profiles.tsv -d beta -m bray-curtis
+```
+To compute UniFrac distances, the SGB tree in the Newick format (available [here](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/mpa_vJan21_CHOCOPhlAnSGB_202103.nwk)) must be provided.
 
-The script **calculate_unifrac.R** allows to compute weighted or unweighted UniFrac starting from the merged MetaPhlAn outputs using the **merge_metaphlan_tables.py** script. We also provide a Newick tree relating all the SGBs included in MetaPhlAn 4 (`metaphlan/utils/mpa_v4beta_Jan21_SGB_tree.nwk`).
-
-In order to use **calculate_unifrac.R**, you need to have installed R and the `vegan`, `rbiom`, and `ape` packages. The first execution of the script will install the dependencies, if not already satisfied.
-
-To generate the UniFrac distance matrix, you need to run the script as below:
+For the full list of options, please run:
 
 ```
-Rscript calculate_unifrac.R merged_mpa4_profiles.tsv mpa_v4beta_Jan21_SGB_tree.nwk unifrac_merged_mpa4_profiles.tsv
-```
-
-For the full list of options, please run 
-
-```
-Rscript calculate_unifrac.R
+Rscript ccalculate_diversity.R
 ```
 
 
