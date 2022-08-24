@@ -6,6 +6,6 @@
 - [MetaPhlAn2](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2)
 ##### StrainPhlAn documentation
 - [StrainPhlAn 4](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4)
-- [StrainPhlAn 3.0](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3)
+- [StrainPhlAn 3](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3)
 - [StrainPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2#metagenomic-strain-level-population-genomics)
 - [Strain Sharing Inference](https://github.com/biobakery/MetaPhlAn/wiki/Strain-Sharing-Inference)
