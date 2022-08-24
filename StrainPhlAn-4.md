@@ -15,7 +15,7 @@ In detail, let us start from a toy example with 6 HMP gut metagenomic samples (S
 
 By running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae (SGB1877)* phylogenetic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
 
-![tree_alignment.png](https://user-images.githubusercontent.com/9294156/78996932-ed27f480-7b45-11ea-8cbd-93b0b632bacf.png)
+![tree_alignment](https://user-images.githubusercontent.com/9294156/186432625-a15f4a61-6a95-4408-9c39-11d8e45770aa.png)
 
 We can see that the strains from the same subject are grouped together. 
 The tree also highlights that the strains from each subject did not evolve between the two sampling time points. From the tree, we also know that the strains of subject "763496533" are closer to the reference genome than those of the others.
