@@ -22,7 +22,7 @@ The tree also highlights that the strains from each subject did not evolve betwe
  
 In addition, the table below shows the number of SNPs between the sample strains and the reference genome based on the strain alignment returned by StrainPhlAn.
 
-![svn_distances](https://user-images.githubusercontent.com/9294156/78996839-ba7dfc00-7b45-11ea-85e1-bdfd12815b7f.PNG)
+![snv_table](https://user-images.githubusercontent.com/9294156/186429787-ac018302-f7f1-4438-957f-68295339dba4.png)
 
 In the next sections, we will illustrate step by step how to run StrainPhlAn on this toy example to reproduce the above figures.
 
@@ -137,7 +137,7 @@ plot_tree_graphlan.py -t output/RAxML_bestTree.t__SGB1877.StrainPhlAn4.tre.metad
 
 and obtain the following figure (output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4.tre.metadata.png):
 
-![graphlan_tree.png](https://user-images.githubusercontent.com/9294156/78996934-ee592180-7b45-11ea-8fa4-d9edc590e826.png)
+![graphlan_tree](https://user-images.githubusercontent.com/9294156/186431329-b9b9ba4c-319d-4f28-8e17-4b8b8ce4eefb.png)
 
 
 ## Full command-line options
