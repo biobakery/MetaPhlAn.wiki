@@ -102,7 +102,7 @@ After this step, you will find the tree "output/RAxML_bestTree.t\_\_SGB1877.Stra
 You can view it by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) or any other viewers.
 
 
-In order to add the metadata, we provide **outside the conda installation** a script called [add\_metadata\_tree.py](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/add_metadata_tree.py) which can be used as follows:
+In order to add the metadata, we provide a script called [add\_metadata\_tree.py](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/add_metadata_tree.py) which can be used as follows:
 
 ```
 add_metadata_tree.py -t output/RAxML_bestTree.t__SGB1877.StrainPhlAn4.tre -f fastq/metadata.txt -m subjectID --string_to_remove .fastq.bz2
@@ -128,7 +128,7 @@ Note that "sampleID" is a compulsory field.
 
 After adding the metadata, you will obtain the tree files "*.tre.metadata" with metadata and view them by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) as in the previous step.
 
-If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), you can plot the tree with the additional [plot_tree_graphlan.py](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/plot_tree_graphlan.py) script:
+Now, you can plot the tree with the [plot_tree_graphlan.py](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/plot_tree_graphlan.py) script:
 
 
 ```
@@ -157,14 +157,15 @@ usage: strainphlan [-h] [-d DATABASE] [-m CLADE_MARKERS]
                    [--phylophlan_mode {accurate,fast}]                                                                                                                                                             
                    [--phylophlan_configuration PHYLOPHLAN_CONFIGURATION]                                                                                                                                           
                    [--tmp TMP] [--mutation_rates] [--print_clades_only]                                                                                                                                            
-                   [--debug]
-
-optional arguments:
+                   [--debug]                                                                                                                                                                                       
+                                                                                                                                                                                                                   
+optional arguments:                                                                                                                                                                                                
   -h, --help            show this help message and exit                                                                                                                                                            
   -d DATABASE, --database DATABASE                                                                                                                                                                                 
-                        The input MetaPhlAn 4.beta.1 database (default:                                                                                                                                            
-                        ./metaphlan/metaphlan_databases/mpa_vJan21_
-                        CHOCOPhlAnSGB_202103.pkl)
+                        The input MetaPhlAn 4.0.0 database (default:                                                                                                                                               
+                        /shares/CIBIO-Storage/CM/cmstore/tools/anaconda3/envs/                                                                                                                                     
+                        test_mpa4/lib/python3.7/site-packages/metaphlan/metaph                                                                                                                                     
+                        lan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103.pkl)
   -m CLADE_MARKERS, --clade_markers CLADE_MARKERS
                         The clade markers as FASTA file (default: None)
   -s SAMPLES [SAMPLES ...], --samples SAMPLES [SAMPLES ...]
@@ -215,6 +216,7 @@ optional arguments:
                         False)
   --debug               If specified, StrainPhlAn will not remove the temporal
                         folders (default: False)
+
 ```
 
 ### Some other useful output files
