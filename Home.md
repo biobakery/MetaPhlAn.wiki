@@ -5,11 +5,9 @@ MetaPhlAn is a computational tool for profiling the composition of microbial com
 ### MetaPhlAn 4
 You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4) the documentation for the latest version (version 4) of MetaPhlAn.
 
-### MetaPhlAn 3.1
+### MetaPhlAn 3
 You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.1) the documentation for the 3.1 version of MetaPhlAn.
-
-### MetaPhlAn 3.0
-You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0) the documentation for the 3.0 version of MetaPhlAn.
+The documentation for version 3.0 is also available [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0).
 
 ### MetaPhlAn2
 A documentation for the previous version MetaPhlAn2 is available [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2)
