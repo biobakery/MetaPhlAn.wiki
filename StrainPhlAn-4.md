@@ -128,7 +128,7 @@ Note that "sampleID" is a compulsory field.
 
 After adding the metadata, you will obtain the tree files "*.tre.metadata" with metadata and view them by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) as in the previous step.
 
-Now, you can plot the tree with the [plot_tree_graphlan.py](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/plot_tree_graphlan.py) script:
+If you have installed [graphlan](https://github.com/SegataLab/GraPhlAn/wiki), you can plot the tree with the [plot_tree_graphlan.py](https://github.com/biobakery/MetaPhlAn/blob/3.0/metaphlan/utils/plot_tree_graphlan.py) script:
 
 
 ```
