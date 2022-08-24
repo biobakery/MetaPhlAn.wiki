@@ -24,6 +24,9 @@ You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4) t
 ### StrainPhlAn 3
 You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3) the documentation for the 3 version of StrainPhlAn.
 
+### StrainPhlAn
+A documentation for the first version StrainPhlAn is available [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2#metagenomic-strain-level-population-genomics)
+
 ### Strain Sharing Inference
 You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/Strain-Sharing-Inference) the documentation for performing strain sharing analyses using StrainPhlAn.
 
