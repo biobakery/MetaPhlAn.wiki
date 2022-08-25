@@ -33,6 +33,17 @@ It is recommended to create an isolated conda environment and install MetaPhlAn 
 $ conda create --name mpa -c bioconda python=3.7 metaphlan
 ```
 
+If during the installation you encounter an incompatibility error with the glibc package, we suggest you to add the `conda-forge` channel to  conda or run one of the following commands.
+
+```
+$ conda install -c conda-forge -c bioconda metaphlan
+```
+
+```
+$ conda create --name mpa -c conda-forge -c bioconda python=3.7 metaphlan
+
+```
+
 This allows having the correct version of all the dependencies isolated from the system's python installation.
 
 Before using MetaPhlAn, you should activate the `mpa` environment:
