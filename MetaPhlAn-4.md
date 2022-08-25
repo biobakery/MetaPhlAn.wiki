@@ -79,6 +79,8 @@ MetaPhlAn needs the clade markers and the database to be downloaded locally. To 
 $ metaphlan --install 
 ```
 
+**Important!** The MetaPhlAn 4 database has been substantially increased in comparison with the previous 3.1 version. Thus, for running MetaPhlAn 4, a minimum of 15GB or memory is needed.
+
 If you have installed MetaPhlAn using Anaconda, it is advised to install the database in a folder outside the Conda environment. To do this, run
 
 ```
