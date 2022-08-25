@@ -107,6 +107,7 @@ Just download the .tar, .md5, and the mpa_latest files and place them in the met
 
 ## Basic Usage
 
+**Important!** The MetaPhlAn 4 database has been substantially increased in comparison with the previous 3.1 version. Thus, for running MetaPhlAn 4, a minimum of 15GB or memory is needed.
 
 ```
 $ metaphlan metagenome.fastq --input_type fastq -o profiled_metagenome.txt
