@@ -97,7 +97,7 @@ mkdir -p output
 strainphlan -s consensus_markers/*.pkl -m db_markers/t__SGB1877.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c t__SGB1877 --mutation_rates
 ```
 
-After this step, you will find the tree "output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4.tre". All the output files can be found in the folder "output" in [this link]().
+After this step, you will find the tree "output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4.tre". All the output files can be found in the folder "output" in [this link](http://cmprod1.cibio.unitn.it/biobakery4/github_strainphlan4/).
 You can view it by [Archaeopteryx](https://sites.google.com/site/cmzmasek/home/software/archaeopteryx) or any other viewers.
 
 
