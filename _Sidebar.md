@@ -11,4 +11,4 @@
 - [Strain Sharing Inference](https://github.com/biobakery/MetaPhlAn/wiki/Strain-Sharing-Inference)
 ##### Workshop on genomics 2023
 - [MetaPhlAn workshop](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-Workshop-on-Genomics-2023)
-- [HUMAnN workshop](https://github.com/biobakery/MetaPhlAn/wiki/HUMAnN-wg23)
+- [HUMAnN workshop](https://github.com/biobakery/MetaPhlAn/wiki/HUMAnN-Workshop-on-Genomics-2023)
