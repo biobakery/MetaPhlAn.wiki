@@ -1,9 +1,4 @@
-<h1>Welcome to the HUMAnN 3.0 tutorial</h1>
-
-Tutorials for previous versions of HUMAnN:
-
-- [HUMAnN 1.0 tutorial](https://github.com/biobakery/biobakery/wiki/humann1/)
-- [HUMAnN 2.0 tutorial](https://github.com/biobakery/biobakery/wiki/humann2/)
+<h1>Welcome to the HUMAnN 3.6 tutorial</h1>
 
 [HUMAnN](http://huttenhower.sph.harvard.edu/humann) (the HMP Unified Metabolic Analysis Network) is a method for efficiently and accurately profiling the abundance of microbial metabolic pathways and other molecular functions from metagenomic or metatranscriptomic sequencing data. It is appropriate for any type of microbial community, not just the human microbiome (the name "HUMAnN" is a historical product of the method's origins in the [Human Microbiome Project](http://hmpdacc.org)).
 
@@ -146,7 +141,7 @@ This tutorial will use demo input files distributed with the HUMAnN installation
 
 If you are running this tutorial as part of a short course, all input files have been pre-downloaded into the cloud instances. To run this tutorial from the correct location, enter:
 ```
-cd ~/Tutorials/humann3
+cd ~/workshop_materials/humann/HUMAnN_tutorial
 ```
 Check if all input files are available in the `input` directory with `ls`. We will copy files from this folder to the current working directory over the course of the tutorial. Let us start with the aforementioned 3 demo input files.
 ```
