@@ -147,6 +147,8 @@ cd ~/workshop_materials/humann/HUMAnN_tutorial
 A canonical HUMAnN run uses nucleotide mapping and translated search to provide organism-specific gene and pathway abundance profiles from a single metagenome. By default, gene families are annotated using [UniRef90](http://www.uniprot.org/help/uniref) definitions and pathways using [MetaCyc](http://metacyc.org/) definitions. From the `examples` folder (or the location where you saved `demo.fastq.gz` above) execute the following:
 
 ```
+conda activate humann36
+
 humann --input demo.fastq.gz --output demo_fastq
 ```
 
