@@ -143,10 +143,6 @@ If you are running this tutorial as part of a short course, all input files have
 ```
 cd ~/workshop_materials/humann/HUMAnN_tutorial
 ```
-Check if all input files are available in the `input` directory with `ls`. We will copy files from this folder to the current working directory over the course of the tutorial. Let us start with the aforementioned 3 demo input files.
-```
-cp input/demo* .
-```
 
 A canonical HUMAnN run uses nucleotide mapping and translated search to provide organism-specific gene and pathway abundance profiles from a single metagenome. By default, gene families are annotated using [UniRef90](http://www.uniprot.org/help/uniref) definitions and pathways using [MetaCyc](http://metacyc.org/) definitions. From the `examples` folder (or the location where you saved `demo.fastq.gz` above) execute the following:
 
