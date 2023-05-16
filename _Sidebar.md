@@ -10,5 +10,5 @@
 - [StrainPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2#metagenomic-strain-level-population-genomics)
 - [Strain Sharing Inference](https://github.com/biobakery/MetaPhlAn/wiki/Strain-Sharing-Inference)
 ##### Workshop on genomics 2023
-- [MetaPhlAn workshop](https://github.com/biobakery/MetaPhlAn/wiki/HUMAnN-wg23)
+- [MetaPhlAn workshop](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-wg23)
 - [HUMAnN workshop](https://github.com/biobakery/MetaPhlAn/wiki/HUMAnN-wg23)
