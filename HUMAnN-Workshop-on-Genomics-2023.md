@@ -60,7 +60,7 @@ Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery
 
 ### 1.2 Installation
 
-> NOTE: If you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install HUMAnN because the software and its dependencies are already available.
+**NOTE: If you are using a machine image as a part of the course, you do not need to install HUMAnN because the software and its dependencies are already available and you can move directly to the [next](#2-metagenome-functional-profiling) section**
 
 #### 1.2.1 Install HUMAnN
 
