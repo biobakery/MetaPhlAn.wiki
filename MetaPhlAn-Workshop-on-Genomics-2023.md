@@ -547,7 +547,7 @@ cp output/*_profile.txt .
 
 ```
 
-You can now proceed to [the next section of the tutorial](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-Workshop-on-Genomics-2023/#12-running-a-single-fastq-sample)  
+You can now proceed to [the next section of the tutorial](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-Workshop-on-Genomics-2023/#2-visualizing-taxonomic-profiles)  
 
 
 ### 1.5.1 Links to profile output files
