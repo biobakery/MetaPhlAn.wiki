@@ -61,6 +61,10 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
   
 
 MetaPhlAn accepts as input short reads from a single shotgun metagenomic sequencing experiment and outputs the list of detected microbes and their relative abundances.
+If you are running this tutorial as a part of short course, the metaphlan4 conda environment should be activated. Open a terminal and enter:
+```
+conda activate metaphlan4
+```
 
   
 
@@ -139,17 +143,8 @@ The original files, and many others, can be downloaded from the [HMP DACC](http:
   
 ```
     cd ~/workshop_materials/metaphlan/MetaPhlAn_tutorial
-    ls input
 ```
-  
-
-- Copy the input files into the current working directory
-
-  
-```
-    cp input/*.fasta.gz .
-```
-  
+   
 
 - Use the `ls` command to check if the files have been correctly copied/downloaded.
 
@@ -214,8 +209,6 @@ Here is a minimal command for profiling a single metagenome with MetaPhlAn (usin
   
 
 ```
-
-conda activate metaphlan4
 
 metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta > SRS014476-Supragingival_plaque_profile.txt
 
@@ -537,15 +530,11 @@ Alternatively, if you are familiar with shell syntax, you can loop over all inpu
 
 ```
 
-for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --nproc 4 > ${i%.fasta.gz}_profile.txt; done
+for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --force --nproc 4 > ${i%.fasta.gz}_profile.txt; done
 
 ```
 
-  
-
-Either way, you will now have a complete set of six profile output files and six intermediate mapping files. If you'd like to skip this step to
-
-speed things up, the 12 demo file outputs can be downloaded from the following links (right-click on the link and pick "Save Link as..." or click on the link and then right-click on the preview page and select "Save Page as...", or copy the URL to download on a server).
+Either way, you will now have a complete set of six profile output files and six intermediate mapping files. If you'd like to skip this step to speed things up, the 12 demo file outputs can be downloaded from the following links (right-click on the link and pick "Save Link as..." or click on the link and then right-click on the preview page and select "Save Page as...", or copy the URL to download on a server).
 
   
 
@@ -559,7 +548,8 @@ cp output/*_profile.txt .
 
 ```
 
-  
+You can now proceed to [the next section of the tutorial](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-Workshop-on-Genomics-2023/#12-running-a-single-fastq-sample)  
+
 
 ### 1.5.1 Links to profile output files
 
