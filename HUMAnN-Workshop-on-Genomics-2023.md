@@ -112,12 +112,6 @@ HUMAnN provides organism-specific community functional profiles, and to do so it
 
 ## 2. Metagenome functional profiling
 
-**A note on inspecting files from the command line:** During this tutorial you'll inspect many HUMAnN input and output files, many of which are tab-delimitted tables (TSV files). For simplicity the tutorial uses `less -S file.tsv` for this task. To match the more spreadsheet-like columns seen in the tutorial document, you would first use the `column` command, as in:
-
-```
-column -t -s $'\t' file.tsv | less -S
-```
-
 ### 2.1 HUMAnN input formats
 
 HUMAnN can start from a few different types of input data each in a few different types of formats:
