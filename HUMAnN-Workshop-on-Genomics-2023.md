@@ -148,7 +148,9 @@ A canonical HUMAnN run uses nucleotide mapping and translated search to provide 
 
 ```
 conda activate humann36
+```
 
+```
 humann --input demo.fastq.gz --output demo_fastq
 ```
 
