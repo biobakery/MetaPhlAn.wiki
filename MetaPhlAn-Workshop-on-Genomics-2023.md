@@ -634,8 +634,6 @@ k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales 14.21854 0.0 0.0 0.0 0.
 
 -  **How might you convert these relative abundance measures to pseudo-RPKs that are sensitive to each sample's read depth?**
 
--  **In what important ways does analysis of a relative abundance table differ from that of a gene expression (microarray or RNA-seq) transcript table? In what ways are they similar?**
-
 -  **Under what circumstances is this tab-delimited text data format particularly efficient or inefficient? Is this likely to be a problem for species-level taxonomic profiles?**
 
   
