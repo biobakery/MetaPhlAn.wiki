@@ -35,7 +35,6 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
   - [2.1 Create a taxon-by-sample heatmap with hclust2](#21-create-a-taxon-by-sample-heatmap-with-hclust2)
     - [2.1.1 Generate a species-only abundance table](#211-generate-a-species-only-abundance-table)
     - [2.1.2 Generate the heatmap](#212-generate-the-heatmap)
-  - [2.2 Create a cladogram with GraPhlAn](#22-create-a-cladogram-with-graphlan)
   
 <!-- /TOC -->
 
@@ -719,13 +718,6 @@ s__Prevotella_histicola 0.0 0.0 22.95727 0.0 0.0 0.0
 
 ```
 
-  
-
-----
-
--  **Why is it useful to visualize (and particularly to cluster) only the "tips" of the taxonomic tree?**
-
-----
 
   
 
