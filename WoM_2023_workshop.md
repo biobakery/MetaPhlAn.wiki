@@ -70,7 +70,7 @@ done
 
 Put all taxonomic profiles into one single table. Species identified in only one fo the samples will be reported with a relative abundance of 0 in all the others.
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -81,7 +81,7 @@ merge_metaphlan_tables.py metaphlan_output/*/*_profile.tsv > metaphlan_output/me
 
 ### 1.1.4 Filter taxonomic profiles to only SGB-level information
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -96,7 +96,7 @@ echo "Total number of species profiled across all samples:" $(wc -l metaphlan_ou
 
 ### 1.1.5 Visualize the species-level taxonomic profiles with a heatmap
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -118,7 +118,7 @@ hclust2.py \
 
 ### 1.1.6 Link metadata information (body site and life style) to each sample
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```python
@@ -152,7 +152,7 @@ df_prof.to_csv('metaphlan_output/merged_abundance_table_species_metadata.txt', s
 
 ### 1.1.7 Visualize all taxonomic profiles in a heatmap with metadata information
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -187,7 +187,7 @@ See example of a different type and more complex dataset: [The 25 most prevalent
 
 ### 1.2.1 Single-sample microbial composition (alpha diversity)
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -209,8 +209,8 @@ done
 
 ### 1.2.2 Visualize alpha diversity per group
 
-[<div style="text-align: right">Back to **1.2  Microbiome composition analysis**</div>](#1.2-Microbiome-composition-analysis) \
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to **1.2  Microbiome composition analysis**](#1.2-Microbiome-composition-analysis) \
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```python
@@ -233,8 +233,8 @@ plt.savefig('metaphlan_output/alpha_diversity/alpha_shannon.png', dpi=150)
 
 ### 1.2.3 Between-sample community composition comparison (beta diversity)
 
-[<div style="text-align: right">Back to **1.2  Microbiome composition analysis**</div>](#1.2-Microbiome-composition-analysis) \
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to **1.2  Microbiome composition analysis**](#1.2-Microbiome-composition-analysis) \
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -257,8 +257,8 @@ done
 
 ### 1.2.4 Dimensionality reduction of beta diversity microbial composition comparison and visualization
 
-[<div style="text-align: right">Back to **1.2  Microbiome composition analysis**</div>](#1.2-Microbiome-composition-analysis) \
-[<div style="text-align: right">Back to top</div>](#1.-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to **1.2  Microbiome composition analysis**](#1.2-Microbiome-composition-analysis) \
+[Back to top](#1.-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```python
@@ -312,7 +312,7 @@ Let's focus on the *Eubacterium rectale* species, SGB ID: 4933 (`t__SGB4933`).
 
 ### 1.3.1 Run `sample2markers` on each sample
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -332,8 +332,8 @@ done
 
 ### 1.3.2 Extract the sequences for each marker of SGB4933
 
-[<div style="text-align: right">Back to **1.3 Strain-level analysis**</div>](#1.3-Strain-level-analysis) \
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to **1.3 Strain-level analysis**](#1.3-Strain-level-analysis) \
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -347,8 +347,8 @@ extract_markers.py -c t__SGB4933 \
 
 ### 1.3.3 StrainPhlAn
 
-[<div style="text-align: right">Back to **1.3 Strain-level analysis**</div>](#1.3-Strain-level-analysis) \
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to **1.3 Strain-level analysis**](#1.3-Strain-level-analysis) \
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -368,8 +368,8 @@ strainphlan -s strainphlan_output/consensus_marker/*.pkl \
 
 ### 1.3.4 Plot strain-level phylogenetic trees
 
-[<div style="text-align: right">Back to **1.3 Strain-level analysis**</div>](#1.3-Strain-level-analysis) \
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to **1.3 Strain-level analysis**](#1.3-Strain-level-analysis) \
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
@@ -403,7 +403,7 @@ and [Meta-analysis of age-related microbial species using cMD3.0](https://waldro
 
 by Davide Golzato and Paolo Manghi
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```r
@@ -478,7 +478,7 @@ tse <- curatedMetagenomicData::returnSamples(metadata, dataType = "relative_abun
 The TreeSummarizedExperiment object of taxonomic relative abundances stores the entire taxonomy (from Kingdom to species-level) of each microbial species. We therefore use the function splitByRanks from the mia package which allows us to select higher taxonomic level. We will focus on Species.
 
 We are interested in species only, so we modify the TSE object accordingly
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```r
@@ -681,4 +681,4 @@ write.csv(final_df, row.names = TRUE, file = "Desktop/CRC_meta_analyses.csv")
 ```
 
 Have fun with meta analyses!
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
