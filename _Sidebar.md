@@ -1,14 +1,20 @@
 [Home](https://github.com/biobakery/MetaPhlAn/wiki)
+
 ##### MetaPhlAn documentation
 - [MetaPhlAn 4](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4)
 - [MetaPhlAn 3.1](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.1)
 - [MetaPhlAn 3.0](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0)
 - [MetaPhlAn2](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2)
+
 ##### StrainPhlAn documentation
 - [StrainPhlAn 4](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4)
 - [StrainPhlAn 3](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3)
 - [StrainPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2#metagenomic-strain-level-population-genomics)
 - [Strain Sharing Inference](https://github.com/biobakery/MetaPhlAn/wiki/Strain-Sharing-Inference)
+
 ##### Workshop on Genomics 2023
 - [MetaPhlAn workshop](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-Workshop-on-Genomics-2023)
 - [HUMAnN workshop](https://github.com/biobakery/MetaPhlAn/wiki/HUMAnN-Workshop-on-Genomics-2023)
+
+##### Workshop World of Microbimoe 2023
+- [Notebook](WoM_2023_workshop.ipynb)
