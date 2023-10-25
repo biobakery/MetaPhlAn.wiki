@@ -36,7 +36,7 @@ metaphlan \
 
 ### 1.1.2 Compute taxonomic profiles for all samples
 
-[<div style="text-align: right">Back to top</div>](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
+[Back to top](#1-Introduction-to-Shotgun-Metagenomic-Data-Аnalysis-with-bioBakery)
 
 
 ```bash
