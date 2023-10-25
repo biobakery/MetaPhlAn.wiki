@@ -17,4 +17,4 @@
 - [HUMAnN workshop](https://github.com/biobakery/MetaPhlAn/wiki/HUMAnN-Workshop-on-Genomics-2023)
 
 ##### Workshop World of Microbimoe 2023
-- [Notebook](WoM_2023_workshop.ipynb)
+- [MetaPhlAn, StrainPhlAn, and cMD]((https://github.com/biobakery/MetaPhlAn/wiki/WoM_2023_workshop.md)
