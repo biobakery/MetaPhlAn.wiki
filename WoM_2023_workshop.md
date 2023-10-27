@@ -271,15 +271,15 @@ import matplotlib.pyplot as plt
 
 
 # load beta diversity distance-matric (Bray-Curtis)
-bc_distmat = pd.read_csv('metaphlan_output/beta_diversity/beta_bray-curtis.tsv', sep='\t', header=0, index_col=0)  ### >>> TOCHECK FILENAME
+bc_distmat = pd.read_csv('metaphlan_output/beta_diversity/beta_bray-curtis.tsv', sep='\t', header=0, index_col=0)
 
 # calculate dimensionality reduction using t-SNE (t-Stochastic Neighbour Embedding)
 coords_tsne = TSNE(n_components=2, metric="precomputed", random_state=42).fit_transform(bc_distmat)
 
-bc_points = pd.DataFrame(bc_distmat.columns, columns=['sampleID'])  ## TOCHECK TAHT IT WORKS
+bc_points = pd.DataFrame(bc_distmat.columns, columns=['sampleID'])
 bc_points['tSNE1'] = [i[0] for i in coords_tsne]
 bc_points['tSNE2'] = [i[1] for i in coords_tsne]
-bc_points.to_csv('metaphlan_output/beta_diversity/beta_bray-curtis_tSNE.tsv', sep='\t', index=False)  ### TOCHECK OUTPUT FILENAME
+bc_points.to_csv('metaphlan_output/beta_diversity/beta_bray-curtis_tSNE.tsv', sep='\t', index=False)
 ```
 
 
