@@ -8,6 +8,7 @@
 - [MetaPhlAn2](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2)
 
 ##### StrainPhlAn documentation
+- [StrainPhlAn 4.1](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4.1)
 - [StrainPhlAn 4](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4)
 - [StrainPhlAn 3](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3)
 - [StrainPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2#metagenomic-strain-level-population-genomics)
