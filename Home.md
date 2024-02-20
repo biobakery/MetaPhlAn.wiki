@@ -17,7 +17,7 @@ A documentation for the previous version MetaPhlAn2 is available [here](https://
 ## StrainPhlAn documentation
 
 ### StrainPhlAn 4
-You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4) the documentation for the latest version (version 4) of StrainPhlAn.
+You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4.1) the documentation for the latest version of StrainPhlAn (v4.1). The documentation for version 4.0 is also available [here](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4).
 
 ### StrainPhlAn 3
 You can find [here](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3) the documentation for the 3 version of StrainPhlAn.
