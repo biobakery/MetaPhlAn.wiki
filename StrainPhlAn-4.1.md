@@ -2,16 +2,16 @@
 
 ## Description
 
-StrainPhlAn is a computational tool for tracking individual strains across a large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for each species, **the output** is a multiple sequence alignment (MSA) file of all species strains reconstructed directly from the samples. 
-From this MSA, StrainPhlAn calls (PhyloPhlAn)[http://segatalab.cibio.unitn.it/tools/phylophlan3/index.html] to build the phylogenetic tree showing the strain evolution of the sample strains. 
+StrainPhlAn is a computational tool for tracking individual strains across a large set of samples. **The input** of StrainPhlAn is a set of metagenomic samples and for a given species of interes, **the output** is a multiple sequence alignment (MSA) file of the strains of the species of interest reconstructed from the samples. 
+From this MSA, StrainPhlAn calls [PhyloPhlAn](http://segatalab.cibio.unitn.it/tools/phylophlan3/index.html) to build the phylogenetic tree showing the phylogenetic relationship between strains identified in each sample. 
 
 For each sample, StrainPhlAn is able to identify strains of a species by merging and concatenating all reads mapped against species-specific MetaPhlAn markers.
 
-In detail, let us start from a toy example with 6 HMP gut metagenomic samples (SRS055982-subjectID\_638754422, SRS022137-subjectID\_638754422, SRS019161-subjectID\_763496533, SRS013951-subjectID\_763496533, SRS014613-subjectID\_763840445, SRS064276-subjectID\_763840445) from 3 three subjects (each was sampled at two time points) and one *Bacteroides caccae* genome G000273725. 
+As an introductory examples, let us start from a toy dataset with six HMP gut metagenomic samples (SRS055982-subjectID\_638754422, SRS022137-subjectID\_638754422, SRS019161-subjectID\_763496533, SRS013951-subjectID\_763496533, SRS014613-subjectID\_763840445, SRS064276-subjectID\_763840445) from three subjects (each was sampled at two time points) and one *Bacteroides caccae* genome G000273725. 
 **We would like to**:
 
-* extract the *Bacteroides caccae (SGB1877)* strains from these samples and compare them with the reference genome in a phylogenetic tree.
-* know how many SNPs between those strains and the reference genome.
+(1) extract the *Bacteroides caccae (SGB1877)* strains from these samples and compare them with the reference genome in a phylogenetic tree.
+(2) know how many SNPs between those strains and the reference genome.
 
 By running StrainPhlAn on these samples, we will obtain the *Bacteroides caccae (SGB1877)* phylogenetic tree and its multiple sequence alignment in the following figure (produced with [ete2](http://etetoolkit.org/) and [Jalview](http://www.jalview.org/)):
 
@@ -33,13 +33,13 @@ StrainPhlAn is included in MetaPhlAn. You can get more info about MetaPhlAn inst
 
 Let's reproduce the toy example result in the introduction section. The steps are as follows:
 
-**Step 1.** Download the 6 HMP gut metagenomic samples, the metadata.txt file and one reference genome from the folder "fastqs" and "reference_genomes" in [this link](http://cmprod1.cibio.unitn.it/biobakery4/github_strainphlan4/) and put these folders under the "strainer_tutorial" folder.
+**Step 1.** Download the 6 HMP gut metagenomic samples, the metadata.txt file and one reference genome from the folder "fastqs" and "reference_genomes" in [this link](http://cmprod1.cibio.unitn.it/biobakery4/github_strainphlan4/) and put these folders under a folder named "strainer_tutorial".
 
 **Step 2.** Obtain the sam files from these samples by mapping them against MetaPhlAn database:
 
 This step will run MetaPhlAn: the metagenomic samples will be mapped against the MetaPhlAn marker database and then SAM files (\*.sam.bz2) will produced.
 Each SAM file (in SAM format) contains the reads mapped against the marker database of MetaPhlAn.
-The commands to run are:
+After activating your conda MetaPhlAn environment (check [install instructions](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.1)), the commands to run are:
 
 ```
 mkdir -p sams
@@ -58,7 +58,7 @@ If you want to skip this step, you can download the SAM files from the folder "s
 
 **Step 3.** Produce the consensus-marker files which are the input for StrainPhlAn:
 
-For each sample, this step will reconstruct all species strains found in it and store them in a pickle file (\*.pkl). Those strains are referred as *sample-reconstructed strains*. 
+For each sample, this step will reconstruct all species strains found in it and store them in a json file (\*.json). Those strains are referred as *sample-reconstructed strains*. 
 The commands to run are:
 
 
@@ -68,13 +68,13 @@ sample2markers.py -i sams/*.sam.bz2 -o consensus_markers -n 8
 ```
 
 The result is the same if you want to run several `sample2markers.py` scripts in parallel with each run for a sample (this may be useful for some cluster-system settings).
-After this step, you will have a folder `consensus_markers` containing all sample-marker files (\*.pkl).
+After this step, you will have a folder `consensus_markers` containing all sample-marker files (\*.json).
 
-If you want to skip this step, you can download the consensus marker files from the folder "consensus_markers" in [this link](http://cmprod1.cibio.unitn.it/biobakery4/github_strainphlan4/).
+This step cannot be skipped, since the consensus marker files from the folder "consensus_markers" in [this link](http://cmprod1.cibio.unitn.it/biobakery4/github_strainphlan4/) use a deprecated format (.pkl instead of .json).
 
 **Step 4.** Extract the markers of *Bacteroides\_caccae (SGB1877)* from MetaPhlAn database (to add its reference genome later):
 
-This step will extract the markers of *Bacteroides_caccae (SGB1877)* in the database and then StrainPhlAn will identify the sequences in the reference genomes that are closet to them (in the next step by using blast). Those will be concatenated and referred as *reference-genome-reconstructed strains*. 
+This step will extract the markers of *Bacteroides_caccae (SGB1877)* in the database and then StrainPhlAn will identify the sequences in the reference genomes that are closest to them (in the next step by using blast). Those will be concatenated and referred to as *reference-genome-reconstructed strains*. 
 The commands to run are:
 
 ```
@@ -94,7 +94,7 @@ The commands to run are:
 
 ```
 mkdir -p output
-strainphlan -s consensus_markers/*.pkl -m db_markers/t__SGB1877.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c t__SGB1877 --mutation_rates
+strainphlan -s consensus_markers/*.json -m db_markers/t__SGB1877.fna -r reference_genomes/G000273725.fna.bz2 -o output -n 8 -c t__SGB1877 --mutation_rates
 ```
 
 After this step, you will find the tree "output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4.tre". All the output files can be found in the folder "output" in [this link](http://cmprod1.cibio.unitn.it/biobakery4/github_strainphlan4/).
@@ -143,33 +143,20 @@ and obtain the following figure (output/RAxML_bestTree.t\_\_SGB1877.StrainPhlAn4
 
 
 ```
-usage: strainphlan [-h] [-d DATABASE] [-m CLADE_MARKERS]                                                                                                                                                           
-                   [-s SAMPLES [SAMPLES ...]] [-r REFERENCES [REFERENCES ...]]                                                                                                                                     
-                   [-c CLADE] [-o OUTPUT_DIR] [-n NPROCS]                                                                                                                                                          
-                   [--secondary_samples SECONDARY_SAMPLES [SECONDARY_SAMPLES ...]]                                                                                                                                 
-                   [--secondary_references SECONDARY_REFERENCES [SECONDARY_REFERENCES ...]]                                                                                                                        
-                   [--trim_sequences TRIM_SEQUENCES]                                                                                                                                                               
-                   [--marker_in_n_samples MARKER_IN_N_SAMPLES]                                                                                                                                                     
-                   [--sample_with_n_markers SAMPLE_WITH_N_MARKERS]                                                                                                                                                 
-                   [--secondary_sample_with_n_markers SECONDARY_SAMPLE_WITH_N_MARKERS]                                                                                                                             
-                   [--sample_with_n_markers_after_filt SAMPLE_WITH_N_MARKERS_AFTER_FILT]                                                                                                                           
-                   [--phylophlan_mode {accurate,fast}]                                                                                                                                                             
-                   [--phylophlan_configuration PHYLOPHLAN_CONFIGURATION]                                                                                                                                           
-                   [--tmp TMP] [--mutation_rates] [--print_clades_only]                                                                                                                                            
-                   [--debug]                                                                                                                                                                                       
-                                                                                                                                                                                                                   
-optional arguments:                                                                                                                                                                                                
-  -h, --help            show this help message and exit                                                                                                                                                            
-  -d DATABASE, --database DATABASE                                                                                                                                                                                 
-                        The input MetaPhlAn 4.0.0 database (default:                                                                                                                                               
-                        /shares/CIBIO-Storage/CM/cmstore/tools/anaconda3/envs/                                                                                                                                     
-                        test_mpa4/lib/python3.7/site-packages/metaphlan/metaph                                                                                                                                     
-                        lan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103.pkl)
+usage: strainphlan [-h] [-d DATABASE] [-m CLADE_MARKERS] [-s SAMPLES [SAMPLES ...]] [-r REFERENCES [REFERENCES ...]] [-c CLADE] -o OUTPUT_DIR [-n NPROCS] [--trim_sequences TRIM_SEQUENCES]
+                   [--sample_with_n_markers SAMPLE_WITH_N_MARKERS] [--sample_with_n_markers_perc SAMPLE_WITH_N_MARKERS_PERC] [--marker_in_n_samples_perc MARKER_IN_N_SAMPLES_PERC]
+                   [--sample_with_n_markers_after_filt SAMPLE_WITH_N_MARKERS_AFTER_FILT] [--sample_with_n_markers_after_filt_perc SAMPLE_WITH_N_MARKERS_AFTER_FILT_PERC] [--breadth_thres BREADTH_THRES]
+                   [--phylophlan_mode {accurate,fast}] [--phylophlan_configuration PHYLOPHLAN_CONFIGURATION] [--tmp TMP] [--mutation_rates] [--phylophlan_params PHYLOPHLAN_PARAMS] [--print_clades_only]
+                   [--non_interactive] [--treeshrink] [--debug] [-v]
+
+options:
+  -h, --help            show this help message and exit
+  -d DATABASE, --database DATABASE
+                        The input MetaPhlAn 4.1.0 database (default: latest)
   -m CLADE_MARKERS, --clade_markers CLADE_MARKERS
                         The clade markers as FASTA file (default: None)
   -s SAMPLES [SAMPLES ...], --samples SAMPLES [SAMPLES ...]
-                        The reconstructed markers for each sample (default:
-                        [])
+                        The reconstructed markers for each sample (default: None)
   -r REFERENCES [REFERENCES ...], --references REFERENCES [REFERENCES ...]
                         The reference genomes (default: [])
   -c CLADE, --clade CLADE
@@ -178,44 +165,35 @@ optional arguments:
                         The output directory (default: None)
   -n NPROCS, --nprocs NPROCS
                         The number of threads to use (default: 1)
-  --secondary_samples SECONDARY_SAMPLES [SECONDARY_SAMPLES ...]
-                        The reconstructed markers for each secondary sample
-                        (default: [])
-  --secondary_references SECONDARY_REFERENCES [SECONDARY_REFERENCES ...]
-                        The secondary reference genomes (default: [])
   --trim_sequences TRIM_SEQUENCES
-                        The number of bases to remove from both ends when
-                        trimming markers (default: 50)
-  --marker_in_n_samples MARKER_IN_N_SAMPLES
-                        Theshold defining the minimum percentage of samples to
-                        keep a marker (default: 80)
+                        The number of bases to remove from both ends when trimming markers (default: 50)
   --sample_with_n_markers SAMPLE_WITH_N_MARKERS
-                        Threshold defining the minimun percentage of markers
-                        to keep a sample (default: 80)
-  --secondary_sample_with_n_markers SECONDARY_SAMPLE_WITH_N_MARKERS
-                        Threshold defining the minimun percentage of markers
-                        to keep a secondary sample (default: 80)
+                        Threshold defining the minimum absolute number of markers for a sample to be primary. This rule is combined with AND logic with --sample_with_n_markers_perc (default: 20)
+  --sample_with_n_markers_perc SAMPLE_WITH_N_MARKERS_PERC
+                        Threshold defining the minimum percentage of markers to for a sample to be primary. This rule is combined with AND logic with --sample_with_n_markers (default: 25)
+  --marker_in_n_samples_perc MARKER_IN_N_SAMPLES_PERC
+                        Threshold defining the minimum percentage of primary samples to keep a marker (default: 50)
   --sample_with_n_markers_after_filt SAMPLE_WITH_N_MARKERS_AFTER_FILT
-                        Threshold defining the minimun percentage of markers
-                        to keep a sample after filtering the markers [only for
-                        dev] (default: 50)
+                        Threshold defining the minimum absolute number of markers after filtering to keep a sample. This rule is combined with AND logic with --sample_with_n_markers_after_filt_perc (default:
+                        20)
+  --sample_with_n_markers_after_filt_perc SAMPLE_WITH_N_MARKERS_AFTER_FILT_PERC
+                        Threshold defining the minimum percentage of markers kept after filtering to keep a sample. This rule is combined with AND logic with --sample_with_n_markers_after_filt (default: 25)
+  --breadth_thres BREADTH_THRES
+                        Threshold defining the minimum breadth of coverage for the markers (default: 80)
   --phylophlan_mode {accurate,fast}
-                        The presets for fast or accurate phylogenetic analysis
-                        (default: fast)
+                        The presets for fast or accurate phylogenetic analysis (default: fast)
   --phylophlan_configuration PHYLOPHLAN_CONFIGURATION
                         The PhyloPhlAn configuration file (default: None)
-  --tmp TMP             If specified, the directory where to store the
-                        temporal files. (default: None)
-  --mutation_rates      If specified, StrainPhlAn will produce a mutation
-                        rates table for each of the aligned markers and a
-                        summary table for the concatenated MSA. This operation
-                        can take long time to finish (default: False)
-  --print_clades_only   If specified, StrainPhlAn will only print the
-                        potential clades and stop the execution (default:
-                        False)
-  --debug               If specified, StrainPhlAn will not remove the temporal
-                        folders (default: False)
-
+  --tmp TMP             If specified, the directory where to store the temporary files. (default: None)
+  --mutation_rates      If specified, StrainPhlAn will produce a mutation rates table for each of the aligned markers and a summary table for the concatenated MSA. This operation can take long time to finish
+                        (default: False)
+  --phylophlan_params PHYLOPHLAN_PARAMS
+                        Additional phylophlan parameters (default: None)
+  --print_clades_only   If specified, StrainPhlAn will only print the potential clades and stop the execution (default: False)
+  --non_interactive     If specified, StrainPhlAn will select the first SGB available when the clade is specified at the species level (default: False)
+  --treeshrink          If specified, StrainPhlAn will execute TreeShrink after building the tree (default: False)
+  --debug               If specified, StrainPhlAn will not remove the temporary folders (default: False)
+  -v, --version         Shows this help message and exit (default: False)
 ```
 
 ### Some other useful output files
