@@ -1,5 +1,5 @@
 
-# Assessment of person-to-person microbiome strain sharing with StrainPhlAn 4.0
+# Assessment of person-to-person microbiome strain sharing with StrainPhlAn 4.1
 This tutorial provides a step-by-step guide to assess person-to-person microbiome strain sharing from metagenomic samples as performed in the **Valles-Colomer *et al.* (2023)** publication.
 
 
@@ -9,7 +9,7 @@ We will use 3 species level genome bins (SGBs) as examples:
 
 - *Sutterella wadsworthensis* (SGB9283)  
 
-- *Ruminococcaceae* SGB14311 (SGB14311)
+- *Firmicutes* SGB14311 (SGB14311)
 
 The tutorial covers the process starting from shotgun metagenomic reads (fastq files), performing species-level profiling with MetaPhlAn, strain-level profiling with StrainPhlAn, setting species-specific operational definitions of strain, and assessment of person-to-person strain transmission.
 
@@ -53,7 +53,7 @@ The second step consists in running StrainPhlAn on the results of the previous s
 
 ### 2.1 Extracting the samples markers
 
-First, markers need to be extracted from the metagenomic samples, which will be used for SNV profiling. Using the following command, a marker file containing the consensus of unique marker genes for each of the species found in the sample will be created, in the `.pkl` file format.
+First, markers need to be extracted from the metagenomic samples, which will be used for SNV profiling. Using the following command, a marker file containing the consensus of unique marker genes for each of the species found in the sample will be created, in the `.json` file format.
 
 ```bash
 mkdir -p consensus_markers
@@ -71,7 +71,7 @@ We then need to build a database containing the marker genes of our species of i
 mkdir -p db_markers
 extract_markers.py -c t__SGB17256 -o db_markers/
 extract_markers.py -c t__SGB9283 -o db_markers/
-extract_markers.py -c t__SGB1431 -o db_markers/
+extract_markers.py -c t__SGB14311 -o db_markers/
 ```
 
 The example above will generate a `.fna` file containing marker genes sequences for the three SGBs we are profiling at the strain level in this tutorial.
@@ -82,13 +82,13 @@ The example above will generate a `.fna` file containing marker genes sequences 
 In order to assess strain sharing in: 1- as many samples as possible, 2- in a reasonable time frame, 3- building an accurate phylogenetic tree, StrainPhlAn was called with the following parameters:
 
 ```bash
-strainphlan -s consensus_markers/*.pkl \
+strainphlan -s consensus_markers/*.json \
             -m db_markers/t__SGB17256.fna \
             -o output \
             -n 8 \
             -c t__SGB17256 \
             --mutation_rates \
-            --marker_in_n_samples 1 \
+            --marker_in_n_samples_perc 0 \
             --sample_with_n_markers 10 \
             --phylophlan_mode accurate
 ```          
@@ -98,14 +98,14 @@ strainphlan -s consensus_markers/*.pkl \
 - `-m`: The file with the species marker genes, generated in the previous step
 - `-c`: The SGB ID
 - `--mutation_rates`: When specified, pairwise SNV rates are computed
-- `--marker_in_n_samples`: Minimum number of samples in which a given SGB marker should be present in order to be included in the analysis
+- `--marker_in_n_samples_perc`: Threshold defining the minimum percentage of primary samples to keep a marker
 - `--sample_with_n_markers`: Minimum number of markers that a given sample should have in order to be included in the analysis
 - `--phylophlan_mode`: Wrapper for PhyloPhlan parameters. For details see the [PhyloPhlan wiki](https://github.com/biobakery/phylophlan/wiki)
 
 StrainPhlAn will get the markers of the targeted SGB from each sample, align them and build a phylogenetic tree using RAxML.
-We are interested in the `RAxML_bestTree.[SGB_ID].StrainPhlAn3.tre` Newick file, from which transmission events will be inferred based on the pairwise phylogenetic distances between samples.
+We are interested in the `RAxML_bestTree.[SGB_ID].StrainPhlAn4.tre` Newick file, from which transmission events will be inferred based on the pairwise phylogenetic distances between samples.
 
-To profile t__SGB9283 and t__SGB1431, just run the same command replacing t__SGB17256 after the `-c` argument.
+To profile t__SGB9283 and t__SGB14311, just run the same command replacing t__SGB17256 after the `-c` argument.
 
 Alternatively, you can download the phylogenetic trees for these 3 SGBs from the following [link](http://cmprod1.cibio.unitn.it/strainphlan/strain_transmission_wiki/tuto_3_trees.tar.gz).
 
@@ -114,9 +114,9 @@ Alternatively, you can download the phylogenetic trees for these 3 SGBs from the
 We will next extract the sample pairwise distances from the phylogenetic tree into a tsv file. We will use the `tree_pairwisedists.py` script in [PyPhlAn](https://github.com/SegataLab/pyphlan).
 
 ```bash
-tree_pairwisedists.py -n RAxML_bestTree.t__SGB17256.StrainPhlAn3.tre t__SGB17256_nGD.tsv
-tree_pairwisedists.py -n RAxML_bestTree.t__SGB9283.StrainPhlAn3.tre t__SGB9283_nGD.tsv
-tree_pairwisedists.py -n RAxML_bestTree.t__SGB14311.StrainPhlAn3.tre t__SGB14311_nGD.tsv
+tree_pairwisedists.py -n RAxML_bestTree.t__SGB17256.StrainPhlAn4.tre t__SGB17256_nGD.tsv
+tree_pairwisedists.py -n RAxML_bestTree.t__SGB9283.StrainPhlAn4.tre t__SGB9283_nGD.tsv
+tree_pairwisedists.py -n RAxML_bestTree.t__SGB14311.StrainPhlAn4.tre t__SGB14311_nGD.tsv
 ```
 
 The `-n` parameter normalizes the distances by the total branch length, creating what we call nGD, i.e. normalized phylogenetic distance.
@@ -160,7 +160,7 @@ library(cutpointr)
 md <- read_tsv(file = "metadata_tutorial.tsv", col_names = T, show_col_types = F)
 ```
 
-### *Ruminococcaceae* SGB14311 (SGB14311)
+### *Firmicutes* SGB14311 (SGB14311)
 
 ```r
 # reading the tsv table of pairwise distances
@@ -284,6 +284,7 @@ table(nGD_training$same_individual)
 ```
 
 We have enough samples to compute the Youden's index:
+
 ![nGD distribution SGB9283](https://user-images.githubusercontent.com/9294156/185420049-bfcd130d-03b9-44a6-b4bb-a5637884f420.svg)
 
 As the resulting value is above the 5th percentile of the phylogenetic distance distribution of the samples from unrelated individuals, we use the 5th percentile, thus taking 0.05 as a threshold.
@@ -297,7 +298,7 @@ The script uses the phylogenetic trees produced with StrainPhlAn together with s
 
 ```bash
 python strain_transmission.py \
-        --tree RAxML_bestTree.t__SGB17256.StrainPhlAn3.tre \
+        --tree RAxML_bestTree.t__SGB17256.StrainPhlAn4.tre \
         --metadata metadata_tutorial.tsv \
         --output_dir . \
         --threshold 0.03
