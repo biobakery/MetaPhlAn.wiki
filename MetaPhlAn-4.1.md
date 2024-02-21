@@ -1,13 +1,16 @@
-MetaPhlAn is a computational tool for profiling the composition of microbial communities (Bacteria, Archaea and Eukaryotes) from metagenomic shotgun sequencing data (i.e. not 16S) with species-level. With StrainPhlAn, it is possible to perform accurate strain-level microbial profiling.
+MetaPhlAn is a computational tool for species-level microbial profiling (bacteria, archaea, eukaryotes, and viruses) from metagenomic shotgun sequencing data. StrainPhlAn (available within MetaPhlAn) allows strain-level microbial population genomics.
 
-MetaPhlAn 4 relies on ~5.1M unique clade-specific marker genes (the latest marker information file can be found [here](http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103_marker_info.txt.bz2)) identified from ~1M microbial genomes (~236,600 references and 771,500 metagenomic assembled genomes) spanning 26,970 species-level genome bins (SGBs, http://segatalab.cibio.unitn.it/data/Pasolli_et_al.html), 4,992 of them taxonomically unidentified at the species level (the full list of the species included in the latest database can be found [here](http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103_species.txt.bz2)), allowing:
+MetaPhlAn 4.1, as of the database vJun23, relies on ~7.3M unique clade-specific marker genes (the latest marker information file can be found [here](http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307_marker_info.txt.bz2)) identified from >1.1M microbial genomes (>150k isolate genomes and >950k metagenome-assembled genomes) spanning 36,822 species-level genome bins (SGBs, http://segatalab.cibio.unitn.it/data/Pasolli_et_al.html), 4,992 of them taxonomically unidentified at the species level (the full list of the species included in the latest database can be found [here](http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307_species.txt.bz2)).
+
+MetaPhlAn 4.1 allows:
 
 * unambiguous taxonomic assignments;
-* an accurate estimation of organismal relative abundance;
+* accurate estimation of organismal relative abundance;
 * SGB-level resolution for bacteria, archaea and eukaryotes;
-* strain identification and tracking
-* orders of magnitude speedups compared to existing methods.
-* metagenomic strain-level population genomics
+* quantification of metagenomic reads matching viruses;
+* metagenomic strain-level population genomics and strain tracking (with [StrainPhlAn 4.1](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4.1)).
+
+While the documentation below provides an overview on MetaPhlAn 4.1 basic usage, more usage examples are available in the MetaPhlAn 4.1 [tutorial page](https://github.com/biobakery/biobakery/wiki/MetaPhlAn-4.1).
 
 
 ## Pre-requisites
@@ -58,7 +61,7 @@ MetaPhlAn is also available in PyPi
 $ pip install metaphlan
 ```
 
-Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/4.0.0.zip) or **clone the repository** using the following command 
+Alternatively, you can **manually download** from [GitHub](https://github.com/biobakery/MetaPhlAn/archive/4.1.0.zip) or **clone the repository** using the following command 
 
 ```
 $ git clone https://github.com/biobakery/MetaPhlAn.git
@@ -109,8 +112,6 @@ Just download the .tar, .md5, and the mpa_latest files and place them in the met
 
 ## Basic Usage
 
-**Important!** The MetaPhlAn 4 database has been substantially increased in comparison with the previous 3.1 version. Thus, for running MetaPhlAn 4, a minimum of 15GB or memory is needed.
-
 ```
 $ metaphlan metagenome.fastq --input_type fastq -o profiled_metagenome.txt
 ```
@@ -134,7 +135,7 @@ You can also provide an externally BowTie2-mapped SAM if you specify this format
 Two steps here: first map your metagenome with BowTie2 and then feed MetaPhlAn with the obtained SAM:
 
 ```
-$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103  -U metagenome.fastq
+$ bowtie2 --sam-no-hd --sam-no-sq --no-unal --very-sensitive -S metagenome.sam -x metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307  -U metagenome.fastq
 $ metaphlan metagenome.sam --input_type sam -o profiled_metagenome.txt
 ```
 
@@ -150,7 +151,7 @@ Starting from version 3, MetaPhlAn can estimate the unclassified fraction of the
 $ metaphlan metagenome.fastq --bowtie2out metagenome.bowtie2.bz2 --nproc 5 --input_type fastq --unclassified_estimation -o profiled_metagenome.txt
 ```
 
-If you want to estimate the unknown fraction of a metagenome and your input file is a SAM file, remember to specify the metagenome size using `--nreads`. You can get easily get the metagenome size from a SAM file if you have run bowtie2 without the `--no-unal` parameter by running
+If you want to estimate the unknown fraction of a metagenome and your input file is a SAM file, remember to specify the metagenome size using `--nreads`. You can easily get the metagenome size from a SAM file if you have run bowtie2 without the `--no-unal` parameter by running
 
 ```
 $ wc -l metagenome.sam
@@ -212,7 +213,7 @@ For example, to generate a beta diversity distance matrix with bray-curtis, you 
 ```
 Rscript calculate_diversity.R -f merged_mpa4_profiles.tsv -d beta -m bray-curtis
 ```
-To compute UniFrac distances, the SGB tree in the Newick format (available [here](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/mpa_vJan21_CHOCOPhlAnSGB_202103.nwk)) must be provided.
+To compute UniFrac distances, the SGB tree in the Newick format (available [here](https://github.com/biobakery/MetaPhlAn/blob/master/metaphlan/utils/mpa_vJun23_CHOCOPhlAnSGB_202307.nwk)) must be provided.
 
 For the full list of options, please run:
 
@@ -257,19 +258,19 @@ In order to add a marker to the database, the user needs the following steps:
 * Reconstruct the marker sequences (in fasta format) from the MetaPhlAn BowTie2 database by:
 
 ```
-bowtie2-inspect metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103 > metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103_markers.fasta
+bowtie2-inspect metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307 > metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307_markers.fasta
 ```
 
 * Add the marker sequence stored in a file new_marker.fasta to the marker set:
 
 ```
-cat new_marker.fasta >> metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103_markers.fasta
+cat new_marker.fasta >> metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307_markers.fasta
 ```
 
 * Rebuild the bowtie2 database:
 
 ```
-bowtie2-build metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103_markers.fasta metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_NEW
+bowtie2-build metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307_markers.fasta metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_NEW
 ```
 
 * Assume that the new marker was extracted from genome1, genome2. Update the taxonomy file from the Python console as follows:
@@ -278,7 +279,7 @@ bowtie2-build metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103_markers.fasta 
 import pickle
 import bz2
 
-db = pickle.load(bz2.open('metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_202103.pkl', 'r'))
+db = pickle.load(bz2.open('metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_202307.pkl', 'r'))
 
 # Add the taxonomy of the new genomes
 db['taxonomy']['7-levels taxonomy with clade names of genome1'] = ('7-levels NCBI taxonomy id of genome1', length of genome1)
@@ -298,9 +299,9 @@ To see an example, try to print the first marker information:
  print list(db['markers'].items())[0]
 
 # Save the new mpa_pkl file
-with bz2.BZ2File('metaphlan_databases/mpa_vJan21_CHOCOPhlAnSGB_NEW.pkl', 'w') as ofile:
+with bz2.BZ2File('metaphlan_databases/mpa_vJun23_CHOCOPhlAnSGB_NEW.pkl', 'w') as ofile:
     pickle.dump(db, ofile, pickle.HIGHEST_PROTOCOL)
 
 ```
 
-* To use the new database, remember to run metaphlan.py with the "--index mpa_vJan21_CHOCOPhlAnSGB_NEW" parameter.
+* To use the new database, remember to run metaphlan.py with the "--index mpa_vJun23_CHOCOPhlAnSGB_NEW" parameter.
