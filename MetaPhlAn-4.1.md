@@ -163,6 +163,11 @@ Otherwise, `read_fastx.py` is your choice: this will print on the standard error
 $ read_fastx.py metagenome.fastq > /dev/null
 ```
 
+It is possible to subsample the reads before the MetaPhlAn run by passing the number of reads to use (which must be < than the total number of reads of the sample) to `--subsampling`. In the following example, subsampling to 10,000 reads:
+```
+$ metaphlan metagenome.fastq --input_type fastq --subsampling 10000 -o profiled_metagenome_subsampled_10000.txt
+```
+
 You can provide the specific database version with `--index`. 
 
 By default MetaPhlAn is run with `--index latest`: the latest version of the database is used; if it is not available, MetaPhlAn will try to download it.
