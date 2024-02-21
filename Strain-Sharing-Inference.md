@@ -1,6 +1,6 @@
 
-# Assessment of person-to-person microbiome strain sharing with StrainPhlAn
-This tutorial provides a step-by-step guide to assess person-to-person microbiome strain sharing from metagenomic samples as performed in the **Valles-Colomer *et al.* (2022)** publication.
+# Assessment of person-to-person microbiome strain sharing with StrainPhlAn 4.0
+This tutorial provides a step-by-step guide to assess person-to-person microbiome strain sharing from metagenomic samples as performed in the **Valles-Colomer *et al.* (2023)** publication.
 
 
 We will use 3 species level genome bins (SGBs) as examples:
