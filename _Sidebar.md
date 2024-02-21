@@ -12,7 +12,7 @@
 - [StrainPhlAn 4](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-4)
 - [StrainPhlAn 3](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3)
 - [StrainPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2#metagenomic-strain-level-population-genomics)
-- [Strain Sharing Inference (StrainPhlAn 4.0)](https://github.com/biobakery/MetaPhlAn/wiki/Strain-Sharing-Inference-StrainPhlAn-4.0)
+- [Strain Sharing Inference (StrainPhlAn 4.0)](https://github.com/biobakery/MetaPhlAn/wiki/Strain-Sharing-Inference-(StrainPhlAn-4.0))
 
 ##### Workshop on Genomics 2023
 - [MetaPhlAn workshop](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-Workshop-on-Genomics-2023)
