@@ -20,7 +20,7 @@ The first step is to profile all the metagenomic samples (N=7,646 stool samples)
 
 It is important here to keep the intermediate mapping results of MetaPhlAn using the `-s` parameter. This will provide the mapping results as a `.sam` file as output.
 
-As the input used in **Valles-Colomer *et al.* (2022)** is of several terabytes, we here created a reduced input containing only the reads of the 3 SGBs that we will target in this tutorial (~15Gb).
+As the input used in **Valles-Colomer *et al.* (2023)** is of several terabytes, we here created a reduced input containing only the reads of the 3 SGBs that we will target in this tutorial (~15Gb).
 
 Let's first download and uncompress the data:
 ```bash
@@ -125,7 +125,7 @@ You can also download the pairwise distances for these 3 SGBs from the following
 
 ## 3. Setting species-specific strain identity thresholds
 
-The process of setting species-specific strain identity thresholds based on comparison of inter- and intraindividual phylogenetic distances is explained in detail in the Methods section of **Valles-Colomer et al. (2022)**. To summarize:
+The process of setting species-specific strain identity thresholds based on comparison of inter- and intraindividual phylogenetic distances is explained in detail in the Methods section of **Valles-Colomer et al. (2023)**. To summarize:
 
 * A total of 5 datasets of healthy subjects with longitudinal sampling was used as "training data".
 * To assess intraindividual phylogenetic distances (same strains), the pair of samples profiled at the strain level that were taken closest in time and at most 6 months apart (based on previous estimates of strain persistence) were selected for each individual.
@@ -189,7 +189,7 @@ nGD$related <- ifelse(nGD$family1 == nGD$family2, "related", "unrelated")
 nGD$same_dataset <- ifelse(nGD$Dataset_1 == nGD$Dataset_2, "same_dtset", "different_dtset")
 ```
 
-Here, following the *Detection of strain sharing events* part in the *Methods* of **Valles-Colomer et al. (2022)**, for the intraindividual comparisons we pick one pair of samples per individual taken closest in time and no more then 6 months apart. For interindividual distances we consider a single pair of samples for each pair of individuals not belonging to the same dataset.
+Here, following the *Detection of strain sharing events* part in the *Methods* of **Valles-Colomer et al. (2023)**, for the intraindividual comparisons we pick one pair of samples per individual taken closest in time and no more then 6 months apart. For interindividual distances we consider a single pair of samples for each pair of individuals not belonging to the same dataset.
 
 ```r
 # Keeping only the training data
@@ -321,6 +321,6 @@ If you did not run the previous steps, here is [an example](http://cmprod1.cibio
 
 ## Final note
 
-This tutorial followed the workflow in **Valles-Colomer *et al.* (2022)** to show how assessement of strain sharing was conducted for 3 example SGBs out of the 646 SGBs that were assessed in stool samples in the study. Person-to-person strain sharing rates between pairs of individuals were then computed, the number of strain sharing events identified between two individuals divided by the potential number of strain sharing events (computed as the number of SGBs profiled in both samples by StrainPhlAn).
+This tutorial followed the workflow in **Valles-Colomer *et al.* (2023)** to show how assessement of strain sharing was conducted for 3 example SGBs out of the 646 SGBs that were assessed in stool samples in the study. Person-to-person strain sharing rates between pairs of individuals were then computed, the number of strain sharing events identified between two individuals divided by the potential number of strain sharing events (computed as the number of SGBs profiled in both samples by StrainPhlAn).
 
 The strain identity thresholds that were identified in the study are provided in a branch of [StrainPhlAn](https://github.com/biobakery/MetaPhlAn/tree/VallesColomerM_2022/). When specifying the SGB identifier with the `--sgb_id` parameter, pre-computed strain identity thresholds are used if available for this SGB.
