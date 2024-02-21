@@ -71,7 +71,7 @@ We then need to build a database containing the marker genes of our species of i
 mkdir -p db_markers
 extract_markers.py -c t__SGB17256 -o db_markers/
 extract_markers.py -c t__SGB9283 -o db_markers/
-extract_markers.py -c t__SGB1431 -o db_markers/
+extract_markers.py -c t__SGB14311 -o db_markers/
 ```
 
 The example above will generate a `.fna` file containing marker genes sequences for the three SGBs we are profiling at the strain level in this tutorial.
@@ -103,9 +103,9 @@ strainphlan -s consensus_markers/*.pkl \
 - `--phylophlan_mode`: Wrapper for PhyloPhlan parameters. For details see the [PhyloPhlan wiki](https://github.com/biobakery/phylophlan/wiki)
 
 StrainPhlAn will get the markers of the targeted SGB from each sample, align them and build a phylogenetic tree using RAxML.
-We are interested in the `RAxML_bestTree.[SGB_ID].StrainPhlAn3.tre` Newick file, from which transmission events will be inferred based on the pairwise phylogenetic distances between samples.
+We are interested in the `RAxML_bestTree.[SGB_ID].StrainPhlAn4.tre` Newick file, from which transmission events will be inferred based on the pairwise phylogenetic distances between samples.
 
-To profile t__SGB9283 and t__SGB1431, just run the same command replacing t__SGB17256 after the `-c` argument.
+To profile t__SGB9283 and t__SGB14311, just run the same command replacing t__SGB17256 after the `-c` argument.
 
 Alternatively, you can download the phylogenetic trees for these 3 SGBs from the following [link](http://cmprod1.cibio.unitn.it/strainphlan/strain_transmission_wiki/tuto_3_trees.tar.gz).
 
@@ -114,9 +114,9 @@ Alternatively, you can download the phylogenetic trees for these 3 SGBs from the
 We will next extract the sample pairwise distances from the phylogenetic tree into a tsv file. We will use the `tree_pairwisedists.py` script in [PyPhlAn](https://github.com/SegataLab/pyphlan).
 
 ```bash
-tree_pairwisedists.py -n RAxML_bestTree.t__SGB17256.StrainPhlAn3.tre t__SGB17256_nGD.tsv
-tree_pairwisedists.py -n RAxML_bestTree.t__SGB9283.StrainPhlAn3.tre t__SGB9283_nGD.tsv
-tree_pairwisedists.py -n RAxML_bestTree.t__SGB14311.StrainPhlAn3.tre t__SGB14311_nGD.tsv
+tree_pairwisedists.py -n RAxML_bestTree.t__SGB17256.StrainPhlAn4.tre t__SGB17256_nGD.tsv
+tree_pairwisedists.py -n RAxML_bestTree.t__SGB9283.StrainPhlAn4.tre t__SGB9283_nGD.tsv
+tree_pairwisedists.py -n RAxML_bestTree.t__SGB14311.StrainPhlAn4.tre t__SGB14311_nGD.tsv
 ```
 
 The `-n` parameter normalizes the distances by the total branch length, creating what we call nGD, i.e. normalized phylogenetic distance.
@@ -297,7 +297,7 @@ The script uses the phylogenetic trees produced with StrainPhlAn together with s
 
 ```bash
 python strain_transmission.py \
-        --tree RAxML_bestTree.t__SGB17256.StrainPhlAn3.tre \
+        --tree RAxML_bestTree.t__SGB17256.StrainPhlAn4.tre \
         --metadata metadata_tutorial.tsv \
         --output_dir . \
         --threshold 0.03
