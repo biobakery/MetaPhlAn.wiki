@@ -82,15 +82,12 @@ The example above will generate a `.fna` file containing marker genes sequences 
 In order to assess strain sharing in: 1- as many samples as possible, 2- in a reasonable time frame, 3- building an accurate phylogenetic tree, StrainPhlAn was called with the following parameters:
 
 ```bash
-strainphlan -s consensus_markers/*.json \
+strainphlan -s consensus_markers/* \
             -m db_markers/t__SGB17256.fna \
             -o output \
             -n 8 \
             -c t__SGB17256 \
-            --mutation_rates \
-            --marker_in_n_samples_perc 0 \
-            --sample_with_n_markers 10 \
-            --phylophlan_mode accurate
+            --mutation_rates
 ```          
 
 
