@@ -167,7 +167,10 @@ It is possible to subsample the reads before the MetaPhlAn run by passing the nu
 ```
 $ metaphlan metagenome.fastq --input_type fastq --subsampling 10000 -o profiled_metagenome_subsampled_10000.txt
 ```
-
+Since MetaPhlAn 4.1.1, it is possible to use paired-end information during subsampling (above, paired-end reads would be treated as single-end, i.e., independent). For that, use `--subsampling_paired` instead:
+```
+metaphlan --subsampling_paired <N_PAIRED_READS> -1 <R1_FASTQ> -2 <R2_FASTQ> --input_type fastq --subsampling_out <SUBSAMPLED_READS_OUTPUT> -o <METAPHLAN_OUTPUT> --bowtie2out <BOWTIE2OUT>
+```
 You can provide the specific database version with `--index`. 
 
 By default MetaPhlAn is run with `--index latest`: the latest version of the database is used; if it is not available, MetaPhlAn will try to download it.
