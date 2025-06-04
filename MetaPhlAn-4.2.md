@@ -13,6 +13,8 @@ MetaPhlAn 4.2 allows:
 
 The documentation below provides an overview on MetaPhlAn 4.2 basic usage, more usage examples are available in the MetaPhlAn 4.1 [tutorial page](https://github.com/biobakery/biobakery/wiki/MetaPhlAn-4.1), be aware that some parameters have been updated since 4.1 and you may need to update the commands to include these changes. You can find the full list of changes in the [release notes](https://github.com/biobakery/MetaPhlAn/releases/tag/4.2.2)
 
+
+
 ## Important changes with respect to MetaPhlAn 4.1.*
 
 ### Renamed parameters
@@ -24,27 +26,23 @@ As of MetaPhlAn 4.2 some parameters have been renamed to be more general in term
 ### Unclassified estimation as default
 Starting from version 4.2, MetaPhlAn estimates the unclassified fraction of the metagenome by default. Therefore the `--unclassified_estimation` parameter is no longer existing. The unclassified estimation can be turned off with `--skip_unclassified_estimation`
 
-## Pre-requisites
-
-MetaPhlAn requires *python 3* or newer with [numpy](http://www.numpy.org/), and [Biopython](https://biopython.org/) libraries installed. Python libraries are automatically installed by `pip`.
-MetaPhlAn relies on BowTie2 (version 2.3 or higher) to map reads against marker genes. Check that `bowtie2` is present in the system path with execute _and_ read permissions.
-
-If MetaPhlAn is installed using conda, no pre-requisites are needed.
+## Recommended installation
 
 The best way to install MetaPhlAn is through conda via the Bioconda channel. If you have not configured your Anaconda installation to fetch packages from Bioconda, please follow [these steps](https://bioconda.github.io/user/install.html#set-up-channels) to set up the channels.
 
-You can install MetaPhlAn by running
+You can install the MetaPhlAn package by running
 
 ```
-$ conda install -c bioconda metaphlan
+$ conda install -c bioconda metaphlan=4.2.2
 ```
 
-It is recommended to create an isolated conda environment and install MetaPhlAn into it. 
+But we recommend to create a dedicated conda environment with MetaPhlAn into it. 
 
 ```
-$ conda create --name mpa -c bioconda python=3.10 metaphlan
+$ conda create --name mpa -c bioconda metaphlan=4.2.2
 ```
 
+## Other ways to install
 If during the installation you encounter an incompatibility error with the glibc package, we suggest you to add the `conda-forge` channel to  conda or run one of the following commands.
 
 ```
@@ -83,7 +81,10 @@ $ pip install .
 ```
 
 If you choose this way, **you'll need to install manually some dependencies!**
+MetaPhlAn requires *python 3* or newer with [numpy](http://www.numpy.org/), and [Biopython](https://biopython.org/) libraries installed. Python libraries are automatically installed by `pip`.
+MetaPhlAn relies on BowTie2 (version 2.3 or higher) to map reads against marker genes. Check that `bowtie2` is present in the system path with execute _and_ read permissions. Minimap2 (version 2.26 or higher) is required for long-read sequencing data.
 
+## Database installation
 
 MetaPhlAn needs the clade markers and the database to be downloaded locally. To obtain them:
 
