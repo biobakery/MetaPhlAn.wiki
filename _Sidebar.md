@@ -1,6 +1,7 @@
 [Home](https://github.com/biobakery/MetaPhlAn/wiki)
 
 ##### MetaPhlAn documentation
+- [MetaPhlAn 4.3](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.3)
 - [MetaPhlAn 4.2](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.2)
 - [MetaPhlAn 4.1](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.1)
 - [MetaPhlAn 4](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4)
